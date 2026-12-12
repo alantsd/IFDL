@@ -2,6 +2,10 @@
 
 **A Graduate & Advanced Undergraduate Textbook on Knowledge Representation Under Vagueness, Counter-Evidence, and Hesitation**
 
+<p align="center">
+  <img src="assets/foundations-ifdl-cover.png" alt="Foundations of Intuitionistic Fuzzy Description Logic book cover" width="720">
+</p>
+
 ---
 
 ## Preface
