@@ -46,7 +46,9 @@ Notice that when the range of $A^{\mathcal{I}}$ and $R^{\mathcal{I}}$ is restric
 To extend $\cdot^{\mathcal{I}}$ from atomic names to arbitrary $\mathcal{ALC}$ concept descriptions, we parameterize the semantics by a **fuzzy logic tuple** $\mathcal{L} = (t, s, n, \Rightarrow)$ as introduced in Chapter 1, where $t : [0,1]^2 \to [0,1]$ is a $t$-norm, $s : [0,1]^2 \to [0,1]$ is a $t$-conorm, $n : [0,1] \to [0,1]$ is a fuzzy negation, and $\Rightarrow : [0,1]^2 \to [0,1]$ is a fuzzy implication.
 
 **Definition 3.2 (Fuzzy $\mathcal{ALC}$ ($f$-$\mathcal{ALC}$) Semantics).** Let $\mathcal{L} = (t, s, n, \Rightarrow)$ be a fuzzy logic tuple and let $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ be a fuzzy interpretation. The interpretation function $\cdot^{\mathcal{I}}$ is extended to all $\mathcal{ALC}$ concept descriptions by defining, for every $x \in \Delta^{\mathcal{I}}$:
-$$\begin{aligned}
+$$
+\begin{aligned}
+
 \top^{\mathcal{I}}(x) &= 1 \\
 \bot^{\mathcal{I}}(x) &= 0 \\
 (\neg C)^{\mathcal{I}}(x) &= n\big(C^{\mathcal{I}}(x)\big) \\
@@ -54,7 +56,9 @@ $$\begin{aligned}
 (C \sqcup D)^{\mathcal{I}}(x) &= s\big(C^{\mathcal{I}}(x), D^{\mathcal{I}}(x)\big) \\
 (\exists R.C)^{\mathcal{I}}(x) &= \sup_{y \in \Delta^{\mathcal{I}}} t\big(R^{\mathcal{I}}(x, y), C^{\mathcal{I}}(y)\big) \\
 (\forall R.C)^{\mathcal{I}}(x) &= \inf_{y \in \Delta^{\mathcal{I}}} \big(R^{\mathcal{I}}(x, y) \Rightarrow C^{\mathcal{I}}(y)\big)
-\end{aligned}$$
+
+\end{aligned}
+$$
 
 *Remark (Supremum and Infimum).* In classical $\mathcal{ALC}$, $\exists R.C$ tests whether *there exists* a $y$ such that $(x, y) \in R^{\mathcal{I}}$ and $y \in C^{\mathcal{I}}$, which corresponds to taking the supremum over $y \in \Delta^{\mathcal{I}}$ of the conjunction $t(R^{\mathcal{I}}(x, y), C^{\mathcal{I}}(y))$. Dually, $\forall R.C$ tests whether *for all* $y$, $(x, y) \in R^{\mathcal{I}}$ implies $y \in C^{\mathcal{I}}$, which corresponds to taking the infimum of the implication $R^{\mathcal{I}}(x, y) \Rightarrow C^{\mathcal{I}}(y)$. When $\Delta^{\mathcal{I}}$ is finite, $\sup$ and $\inf$ simplify to $\max$ and $\min$, respectively.
 
