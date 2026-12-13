@@ -56,7 +56,9 @@ Every Description Logic begins by fixing the vocabulary of symbols from which co
 
 **Definition 2.1 (Vocabulary / Signature).**
 A *Description Logic signature* (or *vocabulary*) is a triple
-$$\Sigma = (N_C, N_R, N_I)$$
+$$
+\Sigma = (N_C, N_R, N_I)
+$$
 consisting of three pairwise disjoint, countably infinite (or finite) sets:
 - $N_C$: the set of **atomic concept names** (e.g., `Patient`, `Disease`, `Symptom`),
 - $N_R$: the set of **atomic role names** (e.g., `hasSymptom`, `treatedBy`),
@@ -74,7 +76,9 @@ From the atomic symbols in $\Sigma$, we inductively construct complex concept ex
 
 **Definition 2.2 (Syntax of $\mathcal{ALC}$ Concepts).**
 Let $\Sigma = (N_C, N_R, N_I)$ be a signature. The set of **$\mathcal{ALC}$ concept descriptions** (or simply *concepts*) is defined inductively by the following grammar:
-$$C, D ::= A \mid \top \mid \bot \mid \neg C \mid C \sqcap D \mid C \sqcup D \mid \exists R.C \mid \forall R.C$$
+$$
+C, D ::= A \mid \top \mid \bot \mid \neg C \mid C \sqcap D \mid C \sqcup D \mid \exists R.C \mid \forall R.C
+$$
 where $A \in N_C$ is an atomic concept name and $R \in N_R$ is an atomic role name.
 
 Each constructor has a standard reading:
@@ -92,15 +96,25 @@ By convention, unary operators ($\neg$, $\exists R.$, $\forall R.$) bind more ti
 **Example 2.2 (Hospital Concepts in $\mathcal{ALC}$).**
 Using the signature $\Sigma_{\text{hosp}}$ from Example 2.1, we can express complex clinical descriptions purely in $\mathcal{ALC}$:
 1. **Febrile patient:** A patient who has at least one symptom that is a fever:
-   $$\text{Patient} \sqcap \exists \text{hasSymptom}.\text{Fever}$$
+   $$
+\text{Patient} \sqcap \exists \text{hasSymptom}.\text{Fever}
+$$
 2. **Non-viral disease:** A disease that is not a viral infection:
-   $$\text{Disease} \sqcap \neg \text{ViralInfection}$$
+   $$
+\text{Disease} \sqcap \neg \text{ViralInfection}
+$$
 3. **Patient with either fever or cough:**
-   $$\text{Patient} \sqcap (\exists \text{hasSymptom}.\text{Fever} \sqcup \exists \text{hasSymptom}.\text{Cough})$$
+   $$
+\text{Patient} \sqcap (\exists \text{hasSymptom}.\text{Fever} \sqcup \exists \text{hasSymptom}.\text{Cough})
+$$
 4. **Patient all of whose treatments are by physicians** (i.e., if they are treated by anyone, that entity is a physician):
-   $$\text{Patient} \sqcap \forall \text{treatedBy}.\text{Physician}$$
+   $$
+\text{Patient} \sqcap \forall \text{treatedBy}.\text{Physician}
+$$
 5. **Asymptomatic patient:** A patient who has no symptoms at all. Notice how this is expressed using $\bot$ or $\neg$:
-   $$\text{Patient} \sqcap \forall \text{hasSymptom}.\bot \quad \text{or equivalently} \quad \text{Patient} \sqcap \neg(\exists \text{hasSymptom}.\top)$$
+   $$
+\text{Patient} \sqcap \forall \text{hasSymptom}.\bot \quad \text{or equivalently} \quad \text{Patient} \sqcap \neg(\exists \text{hasSymptom}.\top)
+$$
 
 ---
 
@@ -117,7 +131,8 @@ Let $\Sigma = (N_C, N_R, N_I)$ be a signature. A **crisp interpretation** is a p
   3. each individual name $a \in N_I$ to a domain element $a^{\mathcal{I}} \in \Delta^{\mathcal{I}}$.
 
 The interpretation function $\cdot^{\mathcal{I}}$ is extended inductively to all $\mathcal{ALC}$ concept descriptions as follows:
-$$\begin{aligned}
+$$
+\begin{aligned}
 \top^{\mathcal{I}} &= \Delta^{\mathcal{I}} \\
 \bot^{\mathcal{I}} &= \emptyset \\
 (\neg C)^{\mathcal{I}} &= \Delta^{\mathcal{I}} \setminus C^{\mathcal{I}} \\
@@ -125,15 +140,20 @@ $$\begin{aligned}
 (C \sqcup D)^{\mathcal{I}} &= C^{\mathcal{I}} \cup D^{\mathcal{I}} \\
 (\exists R.C)^{\mathcal{I}} &= \{ x \in \Delta^{\mathcal{I}} \mid \exists y \in \Delta^{\mathcal{I}} \text{ such that } (x, y) \in R^{\mathcal{I}} \text{ and } y \in C^{\mathcal{I}} \} \\
 (\forall R.C)^{\mathcal{I}} &= \{ x \in \Delta^{\mathcal{I}} \mid \forall y \in \Delta^{\mathcal{I}}, \text{ if } (x, y) \in R^{\mathcal{I}} \text{ then } y \in C^{\mathcal{I}} \}
-\end{aligned}$$
+\end{aligned}
+$$
 
 Notice a subtle but crucial property of the value restriction $(\forall R.C)^{\mathcal{I}}$: the condition *"if $(x, y) \in R^{\mathcal{I}}$ then $y \in C^{\mathcal{I}}$"* is **vacuously true** whenever $x$ has *no* $R$-successors at all! Thus, an individual $x$ with zero `hasSymptom` edges belongs to $(\forall \text{hasSymptom}.\bot)^{\mathcal{I}}$ because there is no $y$ with $(x, y) \in \text{hasSymptom}^{\mathcal{I}}$ that could violate $y \in \emptyset$. This explains why $\forall R.\bot$ and $\neg \exists R.\top$ denote the exact same set of individuals.
 
 **Example 2.3 (A Crisp Interpretation of the Hospital Ontology).**
 Consider an interpretation $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ with domain:
-$$\Delta^{\mathcal{I}} = \{ p_1, p_2, d_1, s_1, s_2, v_1 \}$$
+$$
+\Delta^{\mathcal{I}} = \{ p_1, p_2, d_1, s_1, s_2, v_1 \}
+$$
 Let the individual names map to domain elements as:
-$$\text{alice}^{\mathcal{I}} = p_1, \quad \text{bob}^{\mathcal{I}} = p_2, \quad \text{dr\_smith}^{\mathcal{I}} = d_1, \quad \text{fever\_101}^{\mathcal{I}} = s_1, \quad \text{flu\_a}^{\mathcal{I}} = v_1.$$
+$$
+\text{alice}^{\mathcal{I}} = p_1, \quad \text{bob}^{\mathcal{I}} = p_2, \quad \text{dr\_smith}^{\mathcal{I}} = d_1, \quad \text{fever\_101}^{\mathcal{I}} = s_1, \quad \text{flu\_a}^{\mathcal{I}} = v_1.
+$$
 Let the atomic concepts and roles be interpreted as:
 - $\text{Patient}^{\mathcal{I}} = \{p_1, p_2\}$
 - $\text{Physician}^{\mathcal{I}} = \{d_1\}$
@@ -176,14 +196,16 @@ For any $\mathcal{ALC}$ concepts $C, D$, any role $R \in N_R$, and any crisp int
 
 *Proof.*
 Parts (1) and (2) follow immediately from the standard laws of crisp set complementation, intersection, and union on $\Delta^{\mathcal{I}}$. For part (3), let $x \in \Delta^{\mathcal{I}}$. Then:
-$$\begin{aligned}
+$$
+\begin{aligned}
 x \in (\neg \exists R.C)^{\mathcal{I}}
 &\iff x \notin (\exists R.C)^{\mathcal{I}} \\
 &\iff \neg \big(\exists y \in \Delta^{\mathcal{I}} : (x, y) \in R^{\mathcal{I}} \land y \in C^{\mathcal{I}}\big) \\
 &\iff \forall y \in \Delta^{\mathcal{I}} : (x, y) \in R^{\mathcal{I}} \implies y \notin C^{\mathcal{I}} \\
 &\iff \forall y \in \Delta^{\mathcal{I}} : (x, y) \in R^{\mathcal{I}} \implies y \in (\neg C)^{\mathcal{I}} \\
 &\iff x \in (\forall R.\neg C)^{\mathcal{I}}.
-\end{aligned}$$
+\end{aligned}
+$$
 The second identity follows by substituting $\neg C$ for $C$ and applying double negation. $\blacksquare$
 
 ---
@@ -199,30 +221,46 @@ The **TBox** captures intensional, vocabulary-level knowledge: how concepts are 
 **Definition 2.4 (TBox Axioms).**
 Let $C, D$ be $\mathcal{ALC}$ concept descriptions.
 - A **General Concept Inclusion (GCI)** is an expression of the form
-  $$C \sqsubseteq D$$
+  $$
+C \sqsubseteq D
+$$
   read as "$C$ is subsumed by $D$" (or "every $C$ is a $D$").
 - A **Concept Equivalence** axiom is an expression of the form
-  $$C \equiv D$$
+  $$
+C \equiv D
+$$
   which is syntactic shorthand for the pair of GCIs $C \sqsubseteq D$ and $D \sqsubseteq C$.
 
 A **TBox** $\mathcal{T}$ is a finite set of GCIs and concept equivalence axioms.
 
 An interpretation $\mathcal{I}$ **satisfies** a GCI $C \sqsubseteq D$ (written $\mathcal{I} \models C \sqsubseteq D$) if and only if
-$$C^{\mathcal{I}} \subseteq D^{\mathcal{I}}.$$
+$$
+C^{\mathcal{I}} \subseteq D^{\mathcal{I}}.
+$$
 It **satisfies** $C \equiv D$ (written $\mathcal{I} \models C \equiv D$) if and only if $C^{\mathcal{I}} = D^{\mathcal{I}}$. An interpretation $\mathcal{I}$ is a **model** of a TBox $\mathcal{T}$ ($\mathcal{I} \models \mathcal{T}$) if it satisfies every axiom in $\mathcal{T}$.
 
 **Example 2.4 (Hospital TBox $\mathcal{T}_{\text{hosp}}$).**
 We encode the clinical rules of our hospital domain in a TBox $\mathcal{T}_{\text{hosp}}$:
 1. Every viral infection is a disease:
-   $$\text{ViralInfection} \sqsubseteq \text{Disease}$$
+   $$
+\text{ViralInfection} \sqsubseteq \text{Disease}
+$$
 2. Every bacterial infection is a disease, and no disease is both viral and bacterial:
-   $$\text{BacterialInfection} \sqsubseteq \text{Disease}, \qquad \text{ViralInfection} \sqcap \text{BacterialInfection} \sqsubseteq \bot$$
+   $$
+\text{BacterialInfection} \sqsubseteq \text{Disease}, \qquad \text{ViralInfection} \sqcap \text{BacterialInfection} \sqsubseteq \bot
+$$
 3. Both fever and cough are symptoms:
-   $$\text{Fever} \sqsubseteq \text{Symptom}, \qquad \text{Cough} \sqsubseteq \text{Symptom}$$
+   $$
+\text{Fever} \sqsubseteq \text{Symptom}, \qquad \text{Cough} \sqsubseteq \text{Symptom}
+$$
 4. A **CriticalCase** is defined as a patient who has a fever and is diagnosed with some disease:
-   $$\text{CriticalCase} \equiv \text{Patient} \sqcap \exists \text{hasSymptom}.\text{Fever} \sqcap \exists \text{diagnosedWith}.\text{Disease}$$
+   $$
+\text{CriticalCase} \equiv \text{Patient} \sqcap \exists \text{hasSymptom}.\text{Fever} \sqcap \exists \text{diagnosedWith}.\text{Disease}
+$$
 5. Every patient is treated exclusively by physicians:
-   $$\text{Patient} \sqsubseteq \forall \text{treatedBy}.\text{Physician}$$
+   $$
+\text{Patient} \sqsubseteq \forall \text{treatedBy}.\text{Physician}
+$$
 
 ### 2.4.2 The ABox (Assertional Box)
 
@@ -244,12 +282,14 @@ An interpretation $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ is
 
 **Example 2.5 (Hospital ABox $\mathcal{A}_{\text{hosp}}$ and Model Verification).**
 Let $\mathcal{A}_{\text{hosp}}$ contain the following clinical records:
-$$\begin{aligned}
+$$
+\begin{aligned}
 &\text{Patient}(\text{alice}), \quad \text{Patient}(\text{bob}), \quad \text{Physician}(\text{dr\_smith}), \\
 &\text{Fever}(\text{fever\_101}), \quad \text{ViralInfection}(\text{flu\_a}), \\
 &\text{hasSymptom}(\text{alice}, \text{fever\_101}), \quad \text{diagnosedWith}(\text{alice}, \text{flu\_a}), \\
 &\text{treatedBy}(\text{alice}, \text{dr\_smith}), \quad \text{treatedBy}(\text{bob}, \text{dr\_smith}).
-\end{aligned}$$
+\end{aligned}
+$$
 Let $\mathcal{K}_{\text{hosp}} = (\mathcal{T}_{\text{hosp}}, \mathcal{A}_{\text{hosp}})$. Notice that the interpretation $\mathcal{I}$ from Example 2.3 satisfies every GCI in $\mathcal{T}_{\text{hosp}}$ (provided we set $\text{BacterialInfection}^{\mathcal{I}} = \emptyset$ and $\text{CriticalCase}^{\mathcal{I}} = \{p_1\}$) and every assertion in $\mathcal{A}_{\text{hosp}}$. Therefore, $\mathcal{I} \models \mathcal{K}_{\text{hosp}}$, so $\mathcal{I}$ is a model of $\mathcal{K}_{\text{hosp}}$.
 
 ### 2.4.3 The Open-World Assumption (OWA)
@@ -309,14 +349,20 @@ Let $\Sigma = (N_C, N_R, N_I)$ be a signature, $R, S \in N_R$ be role names, $C$
 1. **Transitive Roles ($\mathcal{S}$):** A role $R$ can be declared transitive via a role axiom $\text{Trans}(R)$, requiring $R^{\mathcal{I}}$ to be a transitive relation: if $(x, y) \in R^{\mathcal{I}}$ and $(y, z) \in R^{\mathcal{I}}$, then $(x, z) \in R^{\mathcal{I}}$. (By convention, $\mathcal{S}$ stands for $\mathcal{ALC}$ extended with transitive roles.)
 2. **Role Hierarchies ($\mathcal{H}$):** A **Role Inclusion Axiom (RIA)** $R \sqsubseteq S$ states that $R^{\mathcal{I}} \subseteq S^{\mathcal{I}}$ in every model $\mathcal{I}$. A finite set of role axioms forms an **RBox** $\mathcal{R}$.
 3. **Inverse Roles ($\mathcal{I}$):** For any role $R$, its inverse $R^-$ is a role with semantics
-   $$(R^-)^{\mathcal{I}} = \{ (y, x) \in \Delta^{\mathcal{I}} \times \Delta^{\mathcal{I}} \mid (x, y) \in R^{\mathcal{I}} \}.$$
+   $$
+(R^-)^{\mathcal{I}} = \{ (y, x) \in \Delta^{\mathcal{I}} \times \Delta^{\mathcal{I}} \mid (x, y) \in R^{\mathcal{I}} \}.
+$$
 4. **Nominals ($\mathcal{O}$):** For an individual $a \in N_I$, the nominal $\{a\}$ is a concept representing the singleton set containing $a$:
-   $$\{a\}^{\mathcal{I}} = \{ a^{\mathcal{I}} \}.$$
+   $$
+\{a\}^{\mathcal{I}} = \{ a^{\mathcal{I}} \}.
+$$
 5. **Qualified Number Restrictions ($\mathcal{Q}$):** Concepts of the form $(\ge n\, R.C)$ (*at-least restriction*) and $(\le n\, R.C)$ (*at-most restriction*) restrict the cardinality of $R$-successors in $C$:
-   $$\begin{aligned}
+   $$
+\begin{aligned}
    (\ge n\, R.C)^{\mathcal{I}} &= \{ x \in \Delta^{\mathcal{I}} \mid |\{ y \in \Delta^{\mathcal{I}} \mid (x, y) \in R^{\mathcal{I}} \text{ and } y \in C^{\mathcal{I}} \}| \ge n \} \\
    (\le n\, R.C)^{\mathcal{I}} &= \{ x \in \Delta^{\mathcal{I}} \mid |\{ y \in \Delta^{\mathcal{I}} \mid (x, y) \in R^{\mathcal{I}} \text{ and } y \in C^{\mathcal{I}} \}| \le n \}
-   \end{aligned}$$
+   \end{aligned}
+$$
    (When $C$ is restricted to $\top$, these are called *unqualified* number restrictions, denoted $\mathcal{N}$.)
 
 Combining these letters yields a hierarchy of expressive DLs:

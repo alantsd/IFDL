@@ -21,23 +21,33 @@ Emergency department (ED) triage is a textbook example of reasoning under simult
 
 ### 9.1.1 Ontology Signature and IF Concrete Domain
 
-We model the clinical triage knowledge base $\mathcal{K}_{\text{clin}} = (\mathcal{T}_{\text{clin}}, \mathcal{R}_{\text{clin}}, \mathcal{A}_{\text{clin}})$ in $\mathcal{IF}$-$\mathcal{SHIN}(\mathbf{D})$ under **Łukasiewicz IF logic** $(T^*_{\L}, S^*_{\L}, N^*_s, I^*_{\L})$, where:
-$$T^*_{\L}\bigl((\mu_1,\nu_1), (\mu_2,\nu_2)\bigr) = \bigl(\max(0, \mu_1+\mu_2-1),\; \min(1, \nu_1+\nu_2)\bigr),$$
-$$I^*_{\L}\bigl((\mu_1,\nu_1), (\mu_2,\nu_2)\bigr) = \bigl(\min(1, \nu_1+\mu_2),\; \max(0, \mu_1+\nu_2-1)\bigr).$$
+We model the clinical triage knowledge base $\mathcal{K}_{\text{clin}} = (\mathcal{T}_{\text{clin}}, \mathcal{R}_{\text{clin}}, \mathcal{A}_{\text{clin}})$ in $\mathcal{IF}$-$\mathcal{SHIN}(\mathbf{D})$ under **Łukasiewicz IF logic** $(T^*_{L}, S^*_{L}, N^*_s, I^*_{L})$, where:
+$$
+T^*_{L}\bigl((\mu_1,\nu_1), (\mu_2,\nu_2)\bigr) = \bigl(\max(0, \mu_1+\mu_2-1),\; \min(1, \nu_1+\nu_2)\bigr),
+$$
+$$
+I^*_{L}\bigl((\mu_1,\nu_1), (\mu_2,\nu_2)\bigr) = \bigl(\min(1, \nu_1+\mu_2),\; \max(0, \mu_1+\nu_2-1)\bigr).
+$$
 Łukasiewicz IF logic is particularly well suited to clinical rule chaining because its implication yields linear, graded modus ponens constraints that translate directly into the MILP solver of Chapter 6.
 
 We define the IF concrete domain $\mathbf{D}_{\text{clin}} = (\mathbb{R}, \Phi_{\text{clin}})$ with two crisp functional features (`hasTemp` in $^{\circ}\text{C}$ and `hasCRP` in $\text{mg/L}$) and two IF-datatype predicates:
 
 1. **`SevereFever`** (on `hasTemp`, $t \in \mathbb{R}$):
-   $$\mu_{\text{SF}}(t) = \text{clamp}\!\left(\frac{t - 37.5}{2.0},\; 0,\; 1\right), \qquad \nu_{\text{SF}}(t) = \text{clamp}\!\left(\frac{39.0 - t}{2.0},\; 0,\; 1\right),$$
+   $$
+\mu_{\text{SF}}(t) = \text{clamp}\!\left(\frac{t - 37.5}{2.0},\; 0,\; 1\right), \qquad \nu_{\text{SF}}(t) = \text{clamp}\!\left(\frac{39.0 - t}{2.0},\; 0,\; 1\right),
+$$
    where $\text{clamp}(z, 0, 1) = \min(1, \max(0, z))$. Notice that for $t \in [37.5, 39.0]$, $\mu_{\text{SF}}(t) + \nu_{\text{SF}}(t) = \frac{39.0 - 37.5}{2.0} = 0.75 \le 1$, guaranteeing $(\mu_{\text{SF}}(t), \nu_{\text{SF}}(t)) \in L^*$ with a built-in borderline hesitation margin $\pi \ge 0.25$.
 
 2. **`HighCRP`** (on `hasCRP`, $c \in \mathbb{R}_{\ge 0}$):
-   $$\mu_{\text{HC}}(c) = \text{clamp}\!\left(\frac{c - 20}{100},\; 0,\; 1\right), \qquad \nu_{\text{HC}}(c) = \text{clamp}\!\left(\frac{80 - c}{100},\; 0,\; 1\right).$$
+   $$
+\mu_{\text{HC}}(c) = \text{clamp}\!\left(\frac{c - 20}{100},\; 0,\; 1\right), \qquad \nu_{\text{HC}}(c) = \text{clamp}\!\left(\frac{80 - c}{100},\; 0,\; 1\right).
+$$
    For $c \in [20, 80]$, $\mu_{\text{HC}}(c) + \nu_{\text{HC}}(c) = 0.60 \le 1$, so $(\mu_{\text{HC}}(c), \nu_{\text{HC}}(c)) \in L^*$ everywhere.
 
 We also employ the linguistic concentration modifier **`very`** from Chapter 5:
-$$m_{\text{very}}(\mu, \nu) = \bigl(\mu^2,\; 2\nu - \nu^2\bigr).$$
+$$
+m_{\text{very}}(\mu, \nu) = \bigl(\mu^2,\; 2\nu - \nu^2\bigr).
+$$
 
 ### 9.1.2 Clinical IF-TBox, IF-RBox, and IF-ABox
 
@@ -49,21 +59,33 @@ The role hierarchy $\mathcal{R}_{\text{clin}}$ declares:
 The IF-TBox $\mathcal{T}_{\text{clin}}$ encodes three differential diagnoses (`Sepsis`, `BacterialPneumonia`, `ViralPneumonia`) together with positive diagnostic criteria and negative exclusion criteria:
 
 1. **Sepsis Criteria:**
-   $$\bigl\langle m_{\text{very}}(\exists \text{hasTemp}.\text{SevereFever}) \sqcap \exists \text{hasCRP}.\text{HighCRP} \sqcap (\ge 2\;\text{hasOrganDysfunction}.\text{ImpairedOrgan}) \sqsubseteq \text{Sepsis},\; (0.70, 0.10) \bigr\rangle$$
-   $$\bigl\langle \text{NegativeBloodCulture} \sqsubseteq \neg\text{Sepsis},\; (0.85, 0.05) \bigr\rangle$$
+   $$
+\bigl\langle m_{\text{very}}(\exists \text{hasTemp}.\text{SevereFever}) \sqcap \exists \text{hasCRP}.\text{HighCRP} \sqcap (\ge 2\;\text{hasOrganDysfunction}.\text{ImpairedOrgan}) \sqsubseteq \text{Sepsis},\; (0.70, 0.10) \bigr\rangle
+$$
+   $$
+\bigl\langle \text{NegativeBloodCulture} \sqsubseteq \neg\text{Sepsis},\; (0.85, 0.05) \bigr\rangle
+$$
 
 2. **Bacterial Pneumonia Criteria:**
-   $$\bigl\langle \exists \text{hasTemp}.\text{SevereFever} \sqcap \exists \text{hasCRP}.\text{HighCRP} \sqcap \exists \text{hasImaging}.\text{LobarConsolidation} \sqsubseteq \text{BacterialPneumonia},\; (0.90, 0.05) \bigr\rangle$$
-   $$\bigl\langle \text{PositiveViralPCR} \sqsubseteq \neg\text{BacterialPneumonia},\; (0.80, 0.10) \bigr\rangle$$
+   $$
+\bigl\langle \exists \text{hasTemp}.\text{SevereFever} \sqcap \exists \text{hasCRP}.\text{HighCRP} \sqcap \exists \text{hasImaging}.\text{LobarConsolidation} \sqsubseteq \text{BacterialPneumonia},\; (0.90, 0.05) \bigr\rangle
+$$
+   $$
+\bigl\langle \text{PositiveViralPCR} \sqsubseteq \neg\text{BacterialPneumonia},\; (0.80, 0.10) \bigr\rangle
+$$
 
 3. **Viral Pneumonia Criteria:**
-   $$\bigl\langle \exists \text{hasTemp}.\text{SevereFever} \sqcap \exists \text{hasImaging}.\text{BilateralGGO} \sqsubseteq \text{ViralPneumonia},\; (0.85, 0.05) \bigr\rangle$$
-   $$\bigl\langle \exists \text{hasCRP}.\text{HighCRP} \sqsubseteq \neg\text{ViralPneumonia},\; (0.75, 0.10) \bigr\rangle$$
+   $$
+\bigl\langle \exists \text{hasTemp}.\text{SevereFever} \sqcap \exists \text{hasImaging}.\text{BilateralGGO} \sqsubseteq \text{ViralPneumonia},\; (0.85, 0.05) \bigr\rangle
+$$
+   $$
+\bigl\langle \exists \text{hasCRP}.\text{HighCRP} \sqsubseteq \neg\text{ViralPneumonia},\; (0.75, 0.10) \bigr\rangle
+$$
 
 Now consider patient `pat_01` (a 68-year-old presenting with acute fever, elevated CRP, and two organ dysfunctions, while blood culture and viral PCR are still pending). The IF-ABox $\mathcal{A}_{\text{clin}}$ records:
 
 - **Concrete Measurements:**
-  - $\text{hasTemp}^{\mathcal{I}}(\text{pat\_01}) = 39.3\,^{\circ}\text{C}$, $\quad \text{hasCRP}^{\mathcal{I}}(\text{pat\_01}) = 100\,\text{mg/L}$.
+  - $\text{hasTemp}^{\mathcal{I}}(\text{pat\_01}) = 39.3^{\circ}\text{C}$, $\quad \text{hasCRP}^{\mathcal{I}}(\text{pat\_01}) = 100\,\text{mg/L}$.
 - **Organ Dysfunction Assertions** (no other organ individuals are linked):
   - $\langle \text{hasOrganDysfunction}(\text{pat\_01}, \text{org\_renal}) \succeq (0.90, 0.05) \rangle$, $\quad \langle \text{ImpairedOrgan}(\text{org\_renal}) \succeq (0.95, 0.00) \rangle$
   - $\langle \text{hasOrganDysfunction}(\text{pat\_01}, \text{org\_resp}) \succeq (0.90, 0.05) \rangle$, $\quad \langle \text{ImpairedOrgan}(\text{org\_resp}) \succeq (0.95, 0.00) \rangle$
@@ -101,59 +123,99 @@ We compute $\text{glb}(\mathcal{K}_{\text{clin}}, C(\text{pat\_01}))$ and $\text
 
 **Step 1: Evaluate Concrete and Relational Antecedents at `pat_01`.**
 - **Fever:** $\mu_{\text{SF}}(39.3) = \frac{39.3 - 37.5}{2.0} = 0.90$, $\nu_{\text{SF}}(39.3) = 0.00$. Thus:
-  $$(\exists \text{hasTemp}.\text{SevereFever})^{\mathcal{I}}(\text{pat\_01}) = (0.90, 0.00).$$
+  $$
+(\exists \text{hasTemp}.\text{SevereFever})^{\mathcal{I}}(\text{pat\_01}) = (0.90, 0.00).
+$$
   Applying $m_{\text{very}}$:
-  $$m_{\text{very}}(0.90, 0.00) = (0.90^2,\; 2(0) - 0^2) = (0.81, 0.00).$$
+  $$
+m_{\text{very}}(0.90, 0.00) = (0.90^2,\; 2(0) - 0^2) = (0.81, 0.00).
+$$
 - **CRP:** $\mu_{\text{HC}}(100) = \frac{100 - 20}{100} = 0.80$, $\nu_{\text{HC}}(100) = 0.00$. Thus:
-  $$(\exists \text{hasCRP}.\text{HighCRP})^{\mathcal{I}}(\text{pat\_01}) = (0.80, 0.00).$$
+  $$
+(\exists \text{hasCRP}.\text{HighCRP})^{\mathcal{I}}(\text{pat\_01}) = (0.80, 0.00).
+$$
 - **Organ Dysfunction ($\ge 2$):** For both `org_renal` and `org_resp`,
-  $$T^*_{\L}\bigl((0.90, 0.05), (0.95, 0.00)\bigr) = \bigl(\max(0, 0.90+0.95-1),\; \min(1, 0.05+0.00)\bigr) = (0.85, 0.05).$$
+  $$
+T^*_{L}\bigl((0.90, 0.05), (0.95, 0.00)\bigr) = \bigl(\max(0, 0.90+0.95-1),\; \min(1, 0.05+0.00)\bigr) = (0.85, 0.05).
+$$
   Therefore, $(\ge 2\;\text{hasOrganDysfunction}.\text{ImpairedOrgan})^{\mathcal{I}}(\text{pat\_01}) \ge_{L^*} (0.85, 0.05)$.
 - **Imaging:**
-  $$(\exists \text{hasImaging}.\text{LobarConsolidation})^{\mathcal{I}}(\text{pat\_01}) \ge_{L^*} T^*_{\L}\bigl((0.95, 0.00), (0.90, 0.05)\bigr) = (0.85, 0.05).$$
+  $$
+(\exists \text{hasImaging}.\text{LobarConsolidation})^{\mathcal{I}}(\text{pat\_01}) \ge_{L^*} T^*_{L}\bigl((0.95, 0.00), (0.90, 0.05)\bigr) = (0.85, 0.05).
+$$
   Because $(\le 1\;\text{hasImaging}.\top)(\text{pat\_01}) \succeq (1, 0)$ restricts `pat_01` to the single imaging study `img_xray`, we also obtain an upper bound for `BilateralGGO`:
-  $$(\exists \text{hasImaging}.\text{BilateralGGO})^{\mathcal{I}}(\text{pat\_01}) \le_{L^*} T^*_{\L}\bigl((1, 0), (0.20, 0.65)\bigr) = (0.20, 0.65).$$
+  $$
+(\exists \text{hasImaging}.\text{BilateralGGO})^{\mathcal{I}}(\text{pat\_01}) \le_{L^*} T^*_{L}\bigl((1, 0), (0.20, 0.65)\bigr) = (0.20, 0.65).
+$$
 
 **Step 2: Differential Diagnosis 1 — `Sepsis(pat_01)`.**
 1. *Antecedent conjunction $C_{\text{sep}}$:*
-   $$T^*_{\L}\bigl((0.81, 0.00), (0.80, 0.00)\bigr) = (0.61, 0.00),$$
-   $$T^*_{\L}\bigl((0.61, 0.00), (0.85, 0.05)\bigr) = \bigl(\max(0, 0.61+0.85-1),\; 0.00+0.05\bigr) = (0.46, 0.05).$$
+   $$
+T^*_{L}\bigl((0.81, 0.00), (0.80, 0.00)\bigr) = (0.61, 0.00),
+$$
+   $$
+T^*_{L}\bigl((0.61, 0.00), (0.85, 0.05)\bigr) = \bigl(\max(0, 0.61+0.85-1),\; 0.00+0.05\bigr) = (0.46, 0.05).
+$$
    Thus, in every model $\mathcal{I} \models \mathcal{K}_{\text{clin}}$, we have $\mu_{C_{\text{sep}}} \ge 0.46$ and $\nu_{C_{\text{sep}}} \le 0.05$.
 2. *Positive IF-GCI $\langle C_{\text{sep}} \sqsubseteq \text{Sepsis}, (0.70, 0.10) \rangle$:*
-   Under $I^*_{\L}$, $\min(1, \nu_{C_{\text{sep}}} + \mu_{\text{Sepsis}}) \ge 0.70$ and $\max(0, \mu_{C_{\text{sep}}} + \nu_{\text{Sepsis}} - 1) \le 0.10$:
-   $$\mu_{\text{Sepsis}} \ge 0.70 - \nu_{C_{\text{sep}}} \ge 0.70 - 0.05 = 0.65,$$
-   $$\nu_{\text{Sepsis}} \le 1.10 - \mu_{C_{\text{sep}}} \le 1.10 - 0.46 = 0.64.$$
+   Under $I^*_{L}$, $\min(1, \nu_{C_{\text{sep}}} + \mu_{\text{Sepsis}}) \ge 0.70$ and $\max(0, \mu_{C_{\text{sep}}} + \nu_{\text{Sepsis}} - 1) \le 0.10$:
+   $$
+\mu_{\text{Sepsis}} \ge 0.70 - \nu_{C_{\text{sep}}} \ge 0.70 - 0.05 = 0.65,
+$$
+   $$
+\nu_{\text{Sepsis}} \le 1.10 - \mu_{C_{\text{sep}}} \le 1.10 - 0.46 = 0.64.
+$$
 3. *Negative IF-GCI $\langle \text{NegativeBloodCulture} \sqsubseteq \neg\text{Sepsis}, (0.85, 0.05) \rangle$:*
    Since $\neg\text{Sepsis}$ evaluates to $(\nu_{\text{Sepsis}}, \mu_{\text{Sepsis}})$ and $\text{NegativeBloodCulture}(\text{pat\_01}) \succeq (0.10, 0.80)$ gives $\mu_{\text{NBC}} \ge 0.10$ and $\nu_{\text{NBC}} \le 0.80$:
-   $$\nu_{\text{NBC}} + \nu_{\text{Sepsis}} \ge 0.85 \implies \nu_{\text{Sepsis}} \ge 0.85 - 0.80 = 0.05,$$
-   $$\mu_{\text{NBC}} + \mu_{\text{Sepsis}} - 1 \le 0.05 \implies \mu_{\text{Sepsis}} \le 1.05 - 0.10 = 0.95.$$
+   $$
+\nu_{\text{NBC}} + \nu_{\text{Sepsis}} \ge 0.85 \implies \nu_{\text{Sepsis}} \ge 0.85 - 0.80 = 0.05,
+$$
+   $$
+\mu_{\text{NBC}} + \mu_{\text{Sepsis}} - 1 \le 0.05 \implies \mu_{\text{Sepsis}} \le 1.05 - 0.10 = 0.95.
+$$
 4. *Combining with the $L^*$ invariant $\mu_{\text{Sepsis}} + \nu_{\text{Sepsis}} \le 1$:*
    - Since $\mu_{\text{Sepsis}} \ge 0.65$, we must have $\nu_{\text{Sepsis}} \le 1 - 0.65 = 0.35$ (tighter than $0.64$). Hence the feasible region is $\mu_{\text{Sepsis}} \in [0.65, 0.95]$ and $\nu_{\text{Sepsis}} \in [0.05, 0.35]$.
    - Taking the infimum/supremum over all models $\mathcal{I} \models \mathcal{K}_{\text{clin}}$ (Definition 6.2):
-     $$\text{glb}(\mathcal{K}_{\text{clin}}, \text{Sepsis}(\text{pat\_01})) = (0.65, 0.35), \qquad \text{lub}(\mathcal{K}_{\text{clin}}, \text{Sepsis}(\text{pat\_01})) = (0.95, 0.05).$$
+     $$
+\text{glb}(\mathcal{K}_{\text{clin}}, \text{Sepsis}(\text{pat\_01})) = (0.65, 0.35), \qquad \text{lub}(\mathcal{K}_{\text{clin}}, \text{Sepsis}(\text{pat\_01})) = (0.95, 0.05).
+$$
    Notice that while $(0.65, 0.35)$ has $\pi = 0$, the **epistemic interval** between $\text{glb}$ and $\text{lub}$ spans $\mu \in [0.65, 0.95]$ (a $0.30$ indeterminacy gap caused by the pending blood culture). If the clinician updates $\langle \text{NegativeBloodCulture}(\text{pat\_01}) \succeq (0.00, 0.95) \rangle$ (culture positive for bacteria, ruling out negative culture), then $\mu_{\text{Sepsis}}$ is no longer capped below $1$; conversely, if the culture comes back strongly negative $\langle \text{NegativeBloodCulture}(\text{pat\_01}) \succeq (0.90, 0.05) \rangle$, then $\mu_{\text{Sepsis}} \le 1.05 - 0.90 = 0.15$, which **clashes** with $\mu_{\text{Sepsis}} \ge 0.65$—making the KB inconsistent and alerting the clinician to a contradiction between the clinical criteria and the microbiology result (prompting belief revision and antibiotic de-escalation).
 
 **Step 3: Differential Diagnosis 2 — `BacterialPneumonia(pat_01)`.**
 1. *Antecedent conjunction $C_{\text{bp}}$:*
-   $$T^*_{\L}\bigl((0.90, 0.00), (0.80, 0.00)\bigr) = (0.70, 0.00),$$
-   $$T^*_{\L}\bigl((0.70, 0.00), (0.85, 0.05)\bigr) = (0.55, 0.05).$$
+   $$
+T^*_{L}\bigl((0.90, 0.00), (0.80, 0.00)\bigr) = (0.70, 0.00),
+$$
+   $$
+T^*_{L}\bigl((0.70, 0.00), (0.85, 0.05)\bigr) = (0.55, 0.05).
+$$
 2. *Positive IF-GCI $\langle C_{\text{bp}} \sqsubseteq \text{BacterialPneumonia}, (0.90, 0.05) \rangle$:*
-   $$\mu_{\text{BP}} \ge 0.90 - 0.05 = 0.85, \qquad \nu_{\text{BP}} \le 1.05 - 0.55 = 0.50.$$
+   $$
+\mu_{\text{BP}} \ge 0.90 - 0.05 = 0.85, \qquad \nu_{\text{BP}} \le 1.05 - 0.55 = 0.50.
+$$
 3. *Negative IF-GCI $\langle \text{PositiveViralPCR} \sqsubseteq \neg\text{BacterialPneumonia}, (0.80, 0.10) \rangle$:*
    With $\mu_{\text{PCR}} \ge 0.05$ and $\nu_{\text{PCR}} \le 0.85$:
-   $$\nu_{\text{BP}} \ge 0.80 - 0.85 = 0 \text{ (i.e., } \nu_{\text{BP}} \ge 0.00\text{)}, \qquad \mu_{\text{BP}} \le \min(1,\, 1.10 - 0.05) = 1.00.$$
+   $$
+\nu_{\text{BP}} \ge 0.80 - 0.85 = 0 \text{ (i.e., } \nu_{\text{BP}} \ge 0.00\text{)}, \qquad \mu_{\text{BP}} \le \min(1,\, 1.10 - 0.05) = 1.00.
+$$
 4. *Applying $\mu_{\text{BP}} + \nu_{\text{BP}} \le 1$:* Since $\mu_{\text{BP}} \ge 0.85$, $\nu_{\text{BP}} \le 1 - 0.85 = 0.15$. Thus:
-   $$\text{glb}(\mathcal{K}_{\text{clin}}, \text{BacterialPneumonia}(\text{pat\_01})) = (0.85, 0.15), \qquad \text{lub}(\mathcal{K}_{\text{clin}}, \text{BacterialPneumonia}(\text{pat\_01})) = (1.00, 0.00).$$
+   $$
+\text{glb}(\mathcal{K}_{\text{clin}}, \text{BacterialPneumonia}(\text{pat\_01})) = (0.85, 0.15), \qquad \text{lub}(\mathcal{K}_{\text{clin}}, \text{BacterialPneumonia}(\text{pat\_01})) = (1.00, 0.00).
+$$
 
 **Step 4: Differential Diagnosis 3 — `ViralPneumonia(pat_01)`.**
 1. *Antecedent conjunction $C_{\text{vp}}$:*
    Since $\exists \text{hasImaging}.\text{BilateralGGO} \le_{L^*} (0.20, 0.65)$ (and no positive lower bound is asserted for `BilateralGGO` beyond $(0, 1)$), $\mu_{C_{\text{vp}}}$ can be $0$ and $\nu_{C_{\text{vp}}}$ can be $0.65$ (or up to $1$). Thus the positive rule yields no non-trivial lower bound on $\mu_{\text{VP}}$ ($\mu_{\text{VP}} \ge 0.00$).
 2. *Negative IF-GCI $\langle \exists \text{hasCRP}.\text{HighCRP} \sqsubseteq \neg\text{ViralPneumonia}, (0.75, 0.10) \rangle$:*
    With $\exists \text{hasCRP}.\text{HighCRP} = (0.80, 0.00)$:
-   $$\nu_{\text{VP}} \ge 0.75 - 0.00 = 0.75, \qquad \mu_{\text{VP}} \le 1.10 - 0.80 = 0.30.$$
+   $$
+\nu_{\text{VP}} \ge 0.75 - 0.00 = 0.75, \qquad \mu_{\text{VP}} \le 1.10 - 0.80 = 0.30.
+$$
    Since $\nu_{\text{VP}} \ge 0.75$, the $L^*$ constraint $\mu_{\text{VP}} + \nu_{\text{VP}} \le 1$ tightens the upper bound on $\mu_{\text{VP}}$ to $1 - 0.75 = 0.25$!
    Thus:
-   $$\text{glb}(\mathcal{K}_{\text{clin}}, \text{ViralPneumonia}(\text{pat\_01})) = (0.00, 1.00), \qquad \text{lub}(\mathcal{K}_{\text{clin}}, \text{ViralPneumonia}(\text{pat\_01})) = (0.25, 0.75).$$
+   $$
+\text{glb}(\mathcal{K}_{\text{clin}}, \text{ViralPneumonia}(\text{pat\_01})) = (0.00, 1.00), \qquad \text{lub}(\mathcal{K}_{\text{clin}}, \text{ViralPneumonia}(\text{pat\_01})) = (0.25, 0.75).
+$$
 
 ### 9.1.4 Clinical Decision Matrix via Score and Accuracy
 
@@ -176,18 +238,30 @@ Autonomous vehicles operating in adverse weather must fuse heterogeneous sensors
 
 ### 9.2.1 Sensor-Fusion Ontology in $\mathcal{IF}$-$\mathcal{SHIN}$
 
-We formulate the scene-safety knowledge base $\mathcal{K}_{\text{av}} = (\mathcal{T}_{\text{av}}, \mathcal{A}_{\text{av}})$ in $\mathcal{IF}$-$\mathcal{SHIN}$ using **Zadeh conjunction** $T^*_Z\bigl((\mu_1,\nu_1), (\mu_2,\nu_2)\bigr) = (\min(\mu_1,\mu_2), \max(\nu_1,\nu_2))$ for non-compensatory sensor agreement, combined with **Łukasiewicz implication** $I^*_{\L}$ for graded safety rules.
+We formulate the scene-safety knowledge base $\mathcal{K}_{\text{av}} = (\mathcal{T}_{\text{av}}, \mathcal{A}_{\text{av}})$ in $\mathcal{IF}$-$\mathcal{SHIN}$ using **Zadeh conjunction** $T^*_Z\bigl((\mu_1,\nu_1), (\mu_2,\nu_2)\bigr) = (\min(\mu_1,\mu_2), \max(\nu_1,\nu_2))$ for non-compensatory sensor agreement, combined with **Łukasiewicz implication** $I^*_{L}$ for graded safety rules.
 
 Let us define the IF-TBox $\mathcal{T}_{\text{av}}$:
 1. **Sensor-Modality Subsumptions:**
-   $$\langle \exists \text{detectedBy}.(\text{RadarSensor} \sqcap \text{RainReliable}) \sqsubseteq \text{RadarConfirmedTarget},\; (1, 0) \rangle$$
-   $$\langle (\ge 2\;\text{detectedBy}.\text{ActiveSensor}) \sqsubseteq \text{MultiModalTarget},\; (1, 0) \rangle$$
+   $$
+\langle \exists \text{detectedBy}.(\text{RadarSensor} \sqcap \text{RainReliable}) \sqsubseteq \text{RadarConfirmedTarget},\; (1, 0) \rangle
+$$
+   $$
+\langle (\ge 2\;\text{detectedBy}.\text{ActiveSensor}) \sqsubseteq \text{MultiModalTarget},\; (1, 0) \rangle
+$$
 2. **Crosswalk Pedestrian & Safety Actions:**
-   $$\langle \text{RadarConfirmedTarget} \sqcap \text{MultiModalTarget} \sqcap \exists \text{locatedIn}.\text{CrosswalkZone} \sqsubseteq \text{PedestrianInCrosswalk},\; (0.85, 0.05) \rangle$$
-   $$\langle \text{FreeSpaceConfirmed} \sqsubseteq \neg\text{PedestrianInCrosswalk},\; (0.80, 0.10) \rangle$$
-   $$\langle \text{PedestrianInCrosswalk} \sqsubseteq \text{EmergencyBrakeRequired},\; (0.90, 0.05) \rangle$$
+   $$
+\langle \text{RadarConfirmedTarget} \sqcap \text{MultiModalTarget} \sqcap \exists \text{locatedIn}.\text{CrosswalkZone} \sqsubseteq \text{PedestrianInCrosswalk},\; (0.85, 0.05) \rangle
+$$
+   $$
+\langle \text{FreeSpaceConfirmed} \sqsubseteq \neg\text{PedestrianInCrosswalk},\; (0.80, 0.10) \rangle
+$$
+   $$
+\langle \text{PedestrianInCrosswalk} \sqsubseteq \text{EmergencyBrakeRequired},\; (0.90, 0.05) \rangle
+$$
 3. **Occlusion Caution Rule:**
-   $$\langle \exists \text{locatedIn}.\text{CrosswalkZone} \sqcap \neg\text{FreeSpaceConfirmed} \sqsubseteq \text{SpeedReductionRequired},\; (0.85, 0.05) \rangle$$
+   $$
+\langle \exists \text{locatedIn}.\text{CrosswalkZone} \sqcap \neg\text{FreeSpaceConfirmed} \sqsubseteq \text{SpeedReductionRequired},\; (0.85, 0.05) \rangle
+$$
 
 ```mermaid
 flowchart LR
@@ -214,28 +288,46 @@ At timestamp $t_0$, the ego vehicle approaches crosswalk `cw_01` in heavy rain. 
 
 **Step 1: Evaluate Sensor-Fusion Concepts.**
 - `RadarConfirmedTarget(obj_17)`:
-  $$T^*_Z\bigl((0.82, 0.05),\, T^*_Z((1, 0), (0.95, 0.00))\bigr) = (0.82, 0.05).$$
+  $$
+T^*_Z\bigl((0.82, 0.05),\, T^*_Z((1, 0), (0.95, 0.00))\bigr) = (0.82, 0.05).
+$$
 - `MultiModalTarget(obj_17)` ($\ge 2\;\text{detectedBy}.\text{ActiveSensor}$):
   Ranking the three sensor pairs $(0.82, 0.05)$, $(0.45, 0.15)$, and $(0.35, 0.25)$, the $2$-nd strongest detection gives:
-  $$\text{MultiModalTarget}^{\mathcal{I}}(\text{obj\_17}) \ge_{L^*} (0.45, 0.15).$$
+  $$
+\text{MultiModalTarget}^{\mathcal{I}}(\text{obj\_17}) \ge_{L^*} (0.45, 0.15).
+$$
 - `locatedIn.CrosswalkZone`:
-  $$T^*_Z\bigl((0.90, 0.04), (0.88, 0.04)\bigr) = (0.88, 0.04).$$
+  $$
+T^*_Z\bigl((0.90, 0.04), (0.88, 0.04)\bigr) = (0.88, 0.04).
+$$
 - Conjunction of the three antecedents under $T^*_Z$:
-  $$C_{\text{av}}^{\mathcal{I}}(\text{obj\_17}) \ge_{L^*} \bigl(\min(0.82, 0.45, 0.88),\; \max(0.05, 0.15, 0.04)\bigr) = (0.45, 0.15).$$
+  $$
+C_{\text{av}}^{\mathcal{I}}(\text{obj\_17}) \ge_{L^*} \bigl(\min(0.82, 0.45, 0.88),\; \max(0.05, 0.15, 0.04)\bigr) = (0.45, 0.15).
+$$
 
 **Step 2: Derive BIFB for `PedestrianInCrosswalk(obj_17)`.**
-- From $\langle C_{\text{av}} \sqsubseteq \text{PedestrianInCrosswalk}, (0.85, 0.05) \rangle$ under $I^*_{\L}$:
-  $$\mu_{\text{PIC}} \ge 0.85 - \nu_{C_{\text{av}}} \ge 0.85 - 0.15 = 0.70, \qquad \nu_{\text{PIC}} \le 1.05 - 0.45 = 0.60.$$
+- From $\langle C_{\text{av}} \sqsubseteq \text{PedestrianInCrosswalk}, (0.85, 0.05) \rangle$ under $I^*_{L}$:
+  $$
+\mu_{\text{PIC}} \ge 0.85 - \nu_{C_{\text{av}}} \ge 0.85 - 0.15 = 0.70, \qquad \nu_{\text{PIC}} \le 1.05 - 0.45 = 0.60.
+$$
 - From $\langle \text{FreeSpaceConfirmed} \sqsubseteq \neg\text{PedestrianInCrosswalk}, (0.80, 0.10) \rangle$ with $\mu_{\text{FSC}} \ge 0.15$ and $\nu_{\text{FSC}} \le 0.75$:
-  $$\nu_{\text{PIC}} \ge 0.80 - 0.75 = 0.05, \qquad \mu_{\text{PIC}} \le 1.10 - 0.15 = 0.95.$$
+  $$
+\nu_{\text{PIC}} \ge 0.80 - 0.75 = 0.05, \qquad \mu_{\text{PIC}} \le 1.10 - 0.15 = 0.95.
+$$
 - Enforcing $\mu_{\text{PIC}} + \nu_{\text{PIC}} \le 1$ caps $\nu_{\text{PIC}} \le 1 - 0.70 = 0.30$:
-  $$\text{glb}(\mathcal{K}_{\text{av}}, \text{PedestrianInCrosswalk}(\text{obj\_17})) = (0.70, 0.30), \qquad \text{lub}(\mathcal{K}_{\text{av}}, \text{PedestrianInCrosswalk}(\text{obj\_17})) = (0.95, 0.05).$$
+  $$
+\text{glb}(\mathcal{K}_{\text{av}}, \text{PedestrianInCrosswalk}(\text{obj\_17})) = (0.70, 0.30), \qquad \text{lub}(\mathcal{K}_{\text{av}}, \text{PedestrianInCrosswalk}(\text{obj\_17})) = (0.95, 0.05).
+$$
 
 **Step 3: Propagate to `EmergencyBrakeRequired(obj_17)`.**
 Applying $\langle \text{PedestrianInCrosswalk} \sqsubseteq \text{EmergencyBrakeRequired}, (0.90, 0.05) \rangle$ with $\mu_{\text{PIC}} \ge 0.70$ and $\nu_{\text{PIC}} \le 0.30$:
-$$\mu_{\text{AEB}} \ge 0.90 - 0.30 = 0.60, \qquad \nu_{\text{AEB}} \le 1.05 - 0.70 = 0.35.$$
+$$
+\mu_{\text{AEB}} \ge 0.90 - 0.30 = 0.60, \qquad \nu_{\text{AEB}} \le 1.05 - 0.70 = 0.35.
+$$
 With no upper-bound constraints on `EmergencyBrakeRequired`, $\mu_{\text{AEB}} \in [0.60, 1.00]$ and $\nu_{\text{AEB}} \in [0.00, 0.35]$ (since $\nu_{\text{AEB}} \le 0.35$ already satisfies $\mu_{\text{AEB}} + \nu_{\text{AEB}} \le 1$ at $\mu_{\text{AEB}} = 0.60$):
-$$\text{glb}(\mathcal{K}_{\text{av}}, \text{EmergencyBrakeRequired}(\text{obj\_17})) = (0.60, 0.35), \qquad S(\text{glb}) = +0.25 > 0.$$
+$$
+\text{glb}(\mathcal{K}_{\text{av}}, \text{EmergencyBrakeRequired}(\text{obj\_17})) = (0.60, 0.35), \qquad S(\text{glb}) = +0.25 > 0.
+$$
 Notice the crucial safety insight: even though LiDAR ($0.45$) and Camera ($0.35$) are individually below a typical $0.50$ crisp threshold due to heavy rain, their *negative* evidence is low ($\nu \le 0.25$) and Radar confirms the target, so IFDL triggers **Autonomous Emergency Braking** ($S(\text{glb}) = +0.25 > 0$) rather than ignoring an occluded pedestrian.
 
 ---
@@ -251,15 +343,21 @@ In $\mathcal{IF}$-$\mathcal{SHIN}$, we represent review quality for product $p$ 
 
 ### 9.3.1 Trust and Quality Ontology
 
-Let $\mathcal{K}_{\text{rec}} = (\mathcal{T}_{\text{rec}}, \mathcal{R}_{\text{rec}}, \mathcal{A}_{\text{rec}})$ use Łukasiewicz IF logic $(T^*_{\L}, S^*_{\L}, N^*_s, I^*_{\L})$.
-- **RBox $\mathcal{R}_{\text{rec}}$:** $\text{Trans}(\text{trusts})$ (social trust propagates transitively, decaying via $T^*_{\L}$).
+Let $\mathcal{K}_{\text{rec}} = (\mathcal{T}_{\text{rec}}, \mathcal{R}_{\text{rec}}, \mathcal{A}_{\text{rec}})$ use Łukasiewicz IF logic $(T^*_{L}, S^*_{L}, N^*_s, I^*_{L})$.
+- **RBox $\mathcal{R}_{\text{rec}}$:** $\text{Trans}(\text{trusts})$ (social trust propagates transitively, decaying via $T^*_{L}$).
 - **TBox $\mathcal{T}_{\text{rec}}$:**
   1. A product is `WellReviewed` if it has at least 3 verified positive reviews of `HighQuality`:
-     $$\langle (\ge 3\;\text{hasVerifiedReview}.\text{HighQuality}) \sqsubseteq \text{WellReviewed},\; (0.90, 0.05) \rangle$$
+     $$
+\langle (\ge 3\;\text{hasVerifiedReview}.\text{HighQuality}) \sqsubseteq \text{WellReviewed},\; (0.90, 0.05) \rangle
+$$
   2. A product receives a `TrustedEndorsement` if reviewed by someone `u_alice` trusts (directly or transitively):
-     $$\langle \exists \text{reviewedBy}.\bigl(\text{TrustedByAlice} \sqcap \text{VerifiedBuyer}\bigr) \sqsubseteq \text{TrustedEndorsement},\; (0.95, 0.05) \rangle$$
+     $$
+\langle \exists \text{reviewedBy}.\bigl(\text{TrustedByAlice} \sqcap \text{VerifiedBuyer}\bigr) \sqsubseteq \text{TrustedEndorsement},\; (0.95, 0.05) \rangle
+$$
   3. Final recommendation concept:
-     $$\langle \text{WellReviewed} \sqcap \text{TrustedEndorsement} \sqsubseteq \text{RecommendedForAlice},\; (0.95, 0.05) \rangle$$
+     $$
+\langle \text{WellReviewed} \sqcap \text{TrustedEndorsement} \sqsubseteq \text{RecommendedForAlice},\; (0.95, 0.05) \rangle
+$$
 
 ```mermaid
 flowchart TD
@@ -273,8 +371,10 @@ flowchart TD
 
 ### 9.3.2 Transitive Trust Propagation and Product Ranking
 
-Suppose `u_alice` trusts `u_bob` at $(0.85, 0.05)$ and `u_bob` trusts `u_carol` at $(0.80, 0.10)$. By $\text{Trans}(\text{trusts})$ under $T^*_{\L}$:
-$$\text{trusts}^{\mathcal{I}}(\text{u\_alice}, \text{u\_carol}) \ge_{L^*} T^*_{\L}\bigl((0.85, 0.05), (0.80, 0.10)\bigr) = (0.65, 0.15).$$
+Suppose `u_alice` trusts `u_bob` at $(0.85, 0.05)$ and `u_bob` trusts `u_carol` at $(0.80, 0.10)$. By $\text{Trans}(\text{trusts})$ under $T^*_{L}$:
+$$
+\text{trusts}^{\mathcal{I}}(\text{u\_alice}, \text{u\_carol}) \ge_{L^*} T^*_{L}\bigl((0.85, 0.05), (0.80, 0.10)\bigr) = (0.65, 0.15).
+$$
 Thus `TrustedByAlice(u_carol)` $\succeq (0.65, 0.15)$, while `TrustedByAlice(u_bob)` $\succeq (0.85, 0.05)$.
 
 Now compare the three candidate products based on their aggregated verified review profiles $(\mu, \nu)$ and trusted-reviewer endorsements:
@@ -283,7 +383,7 @@ Now compare the three candidate products based on their aggregated verified revi
    - Score: $S(0.42, 0.08) = 0.42 - 0.08 = +0.34$; Accuracy: $H(0.42, 0.08) = 0.50$.
 
 2. **`prod_B`:** 750 verified positive, 150 verified negative, 100 unverified reviews $\implies$ `WellReviewed(prod_B)` $= (0.75, 0.15)$ ($\pi = 0.10$). Reviewed by `u_bob` with `HighQuality` $= (0.90, 0.05)$, giving `TrustedEndorsement` $\succeq (0.75, 0.10)$.
-   - Under $T^*_{\L}$: $\text{WellReviewed} \sqcap \text{TrustedEndorsement} = (0.50, 0.25)$, and $\text{RecommendedForAlice}(\text{prod\_B}) \succeq (0.70, 0.30)$ (since $I^*_{\L}$ gives $\mu \ge 0.70$ and $\nu \le 0.55$, tightened to $\nu \le 1 - 0.70 = 0.30$ by $\mu + \nu \le 1$; or by direct review quality $(0.75, 0.15)$: $S = 0.75 - 0.15 = +0.60$, $H = 0.75 + 0.15 = 0.90$).
+   - Under $T^*_{L}$: $\text{WellReviewed} \sqcap \text{TrustedEndorsement} = (0.50, 0.25)$, and $\text{RecommendedForAlice}(\text{prod\_B}) \succeq (0.70, 0.30)$ (since $I^*_{L}$ gives $\mu \ge 0.70$ and $\nu \le 0.55$, tightened to $\nu \le 1 - 0.70 = 0.30$ by $\mu + \nu \le 1$; or by direct review quality $(0.75, 0.15)$: $S = 0.75 - 0.15 = +0.60$, $H = 0.75 + 0.15 = 0.90$).
 
 3. **`prod_C`:** 600 verified positive, 0 verified negative, 400 unverified/sparse reviews $\implies$ `WellReviewed(prod_C)` $= (0.60, 0.00)$ ($\pi = 0.40$).
    - Score: $S(0.60, 0.00) = 0.60 - 0.00 = +0.60$; Accuracy: $H(0.60, 0.00) = 0.60$.

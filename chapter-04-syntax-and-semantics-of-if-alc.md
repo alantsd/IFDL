@@ -30,7 +30,9 @@ We retain the classical description logic signature $\Sigma = (N_C, N_R, N_I)$ f
 
 **Definition 4.1 (Syntax of $\mathcal{IF}$-$\mathcal{ALC}$ Concept Descriptions).**
 Let $\Sigma = (N_C, N_R, N_I)$ be a signature. The set of $\mathcal{IF}$-$\mathcal{ALC}$ **concept descriptions** (or simply **concepts**) is defined inductively by the following grammar:
-$$C, D ::= \top \mid \bot \mid A \mid \neg C \mid C \sqcap D \mid C \sqcup D \mid \exists R.C \mid \forall R.C$$
+$$
+C, D ::= \top \mid \bot \mid A \mid \neg C \mid C \sqcap D \mid C \sqcup D \mid \exists R.C \mid \forall R.C
+$$
 where $A \in N_C$ is an atomic concept name, $R \in N_R$ is an atomic role name, $\top$ is the top concept, $\bot$ is the bottom concept, and $C, D$ are arbitrary $\mathcal{IF}$-$\mathcal{ALC}$ concepts.
 
 Notice that the *concept-level* grammar of $\mathcal{IF}$-$\mathcal{ALC}$ is identical to that of crisp $\mathcal{ALC}$ and $f$-$\mathcal{ALC}$: intuitionistic fuzzy degrees do not appear inside concept expressions themselves, but rather as **axiom-level** annotations and thresholds in the knowledge base.
@@ -80,26 +82,34 @@ An **intuitionistic fuzzy interpretation** (IF-interpretation) over a signature 
 2. $\cdot^{\mathcal{I}}$ is an **interpretation function** mapping:
    - Each individual name $a \in N_I$ to an element $a^{\mathcal{I}} \in \Delta^{\mathcal{I}}$.
    - Each atomic concept $A \in N_C$ to a function $A^{\mathcal{I}} : \Delta^{\mathcal{I}} \to L^*$, written componentwise as
-     $$A^{\mathcal{I}}(x) = \bigl(\mu_A^{\mathcal{I}}(x),\; \nu_A^{\mathcal{I}}(x)\bigr) \in L^*,$$
+     $$
+A^{\mathcal{I}}(x) = \bigl(\mu_A^{\mathcal{I}}(x),\; \nu_A^{\mathcal{I}}(x)\bigr) \in L^*,
+$$
      with hesitation $\pi_A^{\mathcal{I}}(x) = 1 - \mu_A^{\mathcal{I}}(x) - \nu_A^{\mathcal{I}}(x)$.
    - Each atomic role $R \in N_R$ to a function $R^{\mathcal{I}} : \Delta^{\mathcal{I}} \times \Delta^{\mathcal{I}} \to L^*$, written componentwise as
-     $$R^{\mathcal{I}}(x, y) = \bigl(\mu_R^{\mathcal{I}}(x, y),\; \nu_R^{\mathcal{I}}(x, y)\bigr) \in L^*,$$
+     $$
+R^{\mathcal{I}}(x, y) = \bigl(\mu_R^{\mathcal{I}}(x, y),\; \nu_R^{\mathcal{I}}(x, y)\bigr) \in L^*,
+$$
      with hesitation $\pi_R^{\mathcal{I}}(x, y) = 1 - \mu_R^{\mathcal{I}}(x, y) - \nu_R^{\mathcal{I}}(x, y)$.
 
 To evaluate compound concepts, we fix an **IF logic tuple** $(T^*, S^*, N^*, I^*)$ as defined in Chapter 1, where $T^*$ is an IF $t$-norm, $S^*$ is an IF $t$-conorm, $N^*$ is an IF negation (typically standard negation $N^*_s(\mu, \nu) = (\nu, \mu)$), and $I^*$ is an IF implication. Recall from Chapter 1 that $(L^*, \le_{L^*})$ is a complete lattice, so for any non-empty family $\{(\mu_y, \nu_y)\}_{y \in \Delta^{\mathcal{I}}} \subseteq L^*$, the infinite join and meet are given by:
-$$\bigsqcup_{y \in \Delta^{\mathcal{I}}}^{L^*} (\mu_y, \nu_y) = \left(\sup_{y \in \Delta^{\mathcal{I}}} \mu_y,\; \inf_{y \in \Delta^{\mathcal{I}}} \nu_y\right), \qquad \bigsqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} (\mu_y, \nu_y) = \left(\inf_{y \in \Delta^{\mathcal{I}}} \mu_y,\; \sup_{y \in \Delta^{\mathcal{I}}} \nu_y\right).$$
+$$
+\bigsqcup_{y \in \Delta^{\mathcal{I}}}^{L^*} (\mu_y, \nu_y) = \left(\sup_{y \in \Delta^{\mathcal{I}}} \mu_y,\; \inf_{y \in \Delta^{\mathcal{I}}} \nu_y\right), \qquad \sqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} (\mu_y, \nu_y) = \left(\inf_{y \in \Delta^{\mathcal{I}}} \mu_y,\; \sup_{y \in \Delta^{\mathcal{I}}} \nu_y\right).
+$$
 
 **Definition 4.4 (Semantic Evaluation of Complex Concepts).**
 Given an IF-interpretation $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ and an IF logic tuple $(T^*, S^*, N^*, I^*)$, the interpretation function $\cdot^{\mathcal{I}}$ is extended inductively to all $\mathcal{IF}$-$\mathcal{ALC}$ concepts $C, D : \Delta^{\mathcal{I}} \to L^*$ for every $x \in \Delta^{\mathcal{I}}$ as follows:
-$$\begin{aligned}
+$$
+\begin{aligned}
 \top^{\mathcal{I}}(x) &= 1_{L^*} = (1, 0), \\
 \bot^{\mathcal{I}}(x) &= 0_{L^*} = (0, 1), \\
 (\neg C)^{\mathcal{I}}(x) &= N^*\bigl(C^{\mathcal{I}}(x)\bigr), \\
 (C \sqcap D)^{\mathcal{I}}(x) &= T^*\bigl(C^{\mathcal{I}}(x),\, D^{\mathcal{I}}(x)\bigr), \\
 (C \sqcup D)^{\mathcal{I}}(x) &= S^*\bigl(C^{\mathcal{I}}(x),\, D^{\mathcal{I}}(x)\bigr), \\
 (\exists R.C)^{\mathcal{I}}(x) &= \bigsqcup_{y \in \Delta^{\mathcal{I}}}^{L^*} T^*\bigl(R^{\mathcal{I}}(x, y),\, C^{\mathcal{I}}(y)\bigr), \\
-(\forall R.C)^{\mathcal{I}}(x) &= \bigsqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} I^*\bigl(R^{\mathcal{I}}(x, y),\, C^{\mathcal{I}}(y)\bigr).
-\end{aligned}$$
+(\forall R.C)^{\mathcal{I}}(x) &= \sqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} I^*\bigl(R^{\mathcal{I}}(x, y),\, C^{\mathcal{I}}(y)\bigr).
+\end{aligned}
+$$
 
 Two concrete IF logic tuples are especially important in practice:
 - **Zadeh IF logic** $(T^*_Z, S^*_Z, N^*_s, I^*_{KD})$:
@@ -107,11 +117,11 @@ Two concrete IF logic tuples are especially important in practice:
   - $S^*_Z((\mu_1,\nu_1), (\mu_2,\nu_2)) = (\max(\mu_1,\mu_2),\, \min(\nu_1,\nu_2))$
   - $N^*_s(\mu,\nu) = (\nu,\mu)$
   - $I^*_{KD}((\mu_1,\nu_1), (\mu_2,\nu_2)) = (\max(\nu_1,\mu_2),\, \min(\mu_1,\nu_2))$ (Kleene–Dienes IF implication).
-- **Łukasiewicz IF logic** $(T^*_{\L}, S^*_{\L}, N^*_s, I^*_{\L})$:
-  - $T^*_{\L}((\mu_1,\nu_1), (\mu_2,\nu_2)) = (\max(0, \mu_1+\mu_2-1),\, \min(1, \nu_1+\nu_2))$
-  - $S^*_{\L}((\mu_1,\nu_1), (\mu_2,\nu_2)) = (\min(1, \mu_1+\mu_2),\, \max(0, \nu_1+\nu_2-1))$
+- **Łukasiewicz IF logic** $(T^*_{L}, S^*_{L}, N^*_s, I^*_{L})$:
+  - $T^*_{L}((\mu_1,\nu_1), (\mu_2,\nu_2)) = (\max(0, \mu_1+\mu_2-1),\, \min(1, \nu_1+\nu_2))$
+  - $S^*_{L}((\mu_1,\nu_1), (\mu_2,\nu_2)) = (\min(1, \mu_1+\mu_2),\, \max(0, \nu_1+\nu_2-1))$
   - $N^*_s(\mu,\nu) = (\nu,\mu)$
-  - $I^*_{\L}((\mu_1,\nu_1), (\mu_2,\nu_2)) = (\min(1, \nu_1+\mu_2),\, \max(0, \mu_1+\nu_2-1))$.
+  - $I^*_{L}((\mu_1,\nu_1), (\mu_2,\nu_2)) = (\min(1, \nu_1+\mu_2),\, \max(0, \mu_1+\nu_2-1))$.
 
 The following diagram illustrates the semantic evaluation pipeline for existential and universal restrictions over $L^*$:
 
@@ -171,34 +181,48 @@ graph LR
 Now we compute compound concept evaluations for $p_1$:
 
 1. **Negation ($\neg$):** Under $N^*_s$,
-   $$(\neg \text{BacterialPneumonia})^{\mathcal{I}_{\text{clin}}}(p_1) = N^*_s(0.20, 0.60) = (0.60, 0.20), \quad \pi = 0.20.$$
+   $$
+(\neg \text{BacterialPneumonia})^{\mathcal{I}_{\text{clin}}}(p_1) = N^*_s(0.20, 0.60) = (0.60, 0.20), \quad \pi = 0.20.
+$$
    Notice that hesitation $\pi = 0.20$ is preserved under $N^*_s$.
 
 2. **Conjunction ($\sqcap$):** Evaluating $(\text{ViralPneumonia} \sqcap \text{COVID19})^{\mathcal{I}_{\text{clin}}}(p_1)$:
    - *Under Zadeh $T^*_Z$:*
-     $$(\min(0.75, 0.65),\; \max(0.10, 0.15)) = (0.65, 0.15), \quad \pi = 0.20.$$
-   - *Under Łukasiewicz $T^*_{\L}$:*
-     $$(\max(0, 0.75 + 0.65 - 1),\; \min(1, 0.10 + 0.15)) = (0.40, 0.25), \quad \pi = 0.35.$$
+     $$
+(\min(0.75, 0.65),\; \max(0.10, 0.15)) = (0.65, 0.15), \quad \pi = 0.20.
+$$
+   - *Under Łukasiewicz $T^*_{L}$:*
+     $$
+(\max(0, 0.75 + 0.65 - 1),\; \min(1, 0.10 + 0.15)) = (0.40, 0.25), \quad \pi = 0.35.
+$$
 
 3. **Disjunction ($\sqcup$):** Evaluating $(\text{ViralPneumonia} \sqcup \text{BacterialPneumonia})^{\mathcal{I}_{\text{clin}}}(p_1)$:
    - *Under Zadeh $S^*_Z$:*
-     $$(\max(0.75, 0.20),\; \min(0.10, 0.60)) = (0.75, 0.10), \quad \pi = 0.15.$$
-   - *Under Łukasiewicz $S^*_{\L}$:*
-     $$(\min(1, 0.75 + 0.20),\; \max(0, 0.10 + 0.60 - 1)) = (0.95, 0.00), \quad \pi = 0.05.$$
+     $$
+(\max(0.75, 0.20),\; \min(0.10, 0.60)) = (0.75, 0.10), \quad \pi = 0.15.
+$$
+   - *Under Łukasiewicz $S^*_{L}$:*
+     $$
+(\min(1, 0.75 + 0.20),\; \max(0, 0.10 + 0.60 - 1)) = (0.95, 0.00), \quad \pi = 0.05.
+$$
 
 4. **Existential Restriction ($\exists$):** Evaluating $(\exists \text{hasSymptom}.\text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1)$ under $T^*_Z$:
    - For $y = s_1$: $T^*_Z((0.90, 0.05), (0.85, 0.05)) = (\min(0.90, 0.85), \max(0.05, 0.05)) = (0.85, 0.05)$.
    - For $y = s_2$: $T^*_Z((0.70, 0.10), (0.10, 0.85)) = (\min(0.70, 0.10), \max(0.10, 0.85)) = (0.10, 0.85)$.
    - For $y \in \{p_1, p_2, f_1\}$: $T^*_Z((0, 1), \text{HighFever}^{\mathcal{I}}(y)) = (0, 1)$.
    - Taking the lattice join $\bigsqcup_{y \in \Delta^{\mathcal{I}}}^{L^*}$:
-     $$(\exists \text{hasSymptom}.\text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1) = (\max(0.85, 0.10, 0),\; \min(0.05, 0.85, 1)) = (0.85, 0.05), \quad \pi = 0.10.$$
+     $$
+(\exists \text{hasSymptom}.\text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1) = (\max(0.85, 0.10, 0),\; \min(0.05, 0.85, 1)) = (0.85, 0.05), \quad \pi = 0.10.
+$$
 
 5. **Universal Restriction ($\forall$):** Evaluating $(\forall \text{hasSymptom}.\text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1)$ under $I^*_{KD}$:
    - For $y = s_1$: $I^*_{KD}((0.90, 0.05), (0.85, 0.05)) = (\max(0.05, 0.85), \min(0.90, 0.05)) = (0.85, 0.05)$.
    - For $y = s_2$: $I^*_{KD}((0.70, 0.10), (0.10, 0.85)) = (\max(0.10, 0.10), \min(0.70, 0.85)) = (0.10, 0.70)$.
    - For $y \in \{p_1, p_2, f_1\}$: $I^*_{KD}((0, 1), (\mu_y, \nu_y)) = (\max(1, \mu_y), \min(0, \nu_y)) = (1, 0)$.
-   - Taking the lattice meet $\bigsqcap_{y \in \Delta^{\mathcal{I}}}^{L^*}$:
-     $$(\forall \text{hasSymptom}.\text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1) = (\min(0.85, 0.10, 1),\; \max(0.05, 0.70, 0)) = (0.10, 0.70), \quad \pi = 0.20.$$
+   - Taking the lattice meet $\sqcap_{y \in \Delta^{\mathcal{I}}}^{L^*}$:
+     $$
+(\forall \text{hasSymptom}.\text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1) = (\min(0.85, 0.10, 1),\; \max(0.05, 0.70, 0)) = (0.10, 0.70), \quad \pi = 0.20.
+$$
    Clinically, because $p_1$ exhibits $s_2$ (a cough that is *not* high fever), the universal claim that *all* of $p_1$'s symptoms are high fever is strongly refuted ($\nu = 0.70$).
 
 ---
@@ -211,11 +235,15 @@ We now define when an IF-interpretation satisfies IF-TBox and IF-ABox axioms.
 Let $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ be an IF-interpretation over $(T^*, S^*, N^*, I^*)$.
 
 1. **IF-GCI Satisfaction:** $\mathcal{I}$ satisfies $\langle C \sqsubseteq D, (\mu, \nu) \rangle$, written $\mathcal{I} \models \langle C \sqsubseteq D, (\mu, \nu) \rangle$, iff for every $x \in \Delta^{\mathcal{I}}$:
-   $$I^*\bigl(C^{\mathcal{I}}(x),\, D^{\mathcal{I}}(x)\bigr) \ge_{L^*} (\mu, \nu).$$
+   $$
+I^*\bigl(C^{\mathcal{I}}(x),\, D^{\mathcal{I}}(x)\bigr) \ge_{L^*} (\mu, \nu).
+$$
 
 2. **IF-Equivalence Satisfaction:** $\mathcal{I}$ satisfies $\langle C \equiv D, (\mu, \nu) \rangle$, written $\mathcal{I} \models \langle C \equiv D, (\mu, \nu) \rangle$, iff $\mathcal{I} \models \langle C \sqsubseteq D, (\mu, \nu) \rangle$ and $\mathcal{I} \models \langle D \sqsubseteq C, (\mu, \nu) \rangle$, which is equivalent to requiring for every $x \in \Delta^{\mathcal{I}}$:
-   $$I^*\bigl(C^{\mathcal{I}}(x), D^{\mathcal{I}}(x)\bigr) \sqcap_{L^*} I^*\bigl(D^{\mathcal{I}}(x), C^{\mathcal{I}}(x)\bigr) \ge_{L^*} (\mu, \nu).$$
-   *(Remark: Under Zadeh $T^*_Z = \sqcap_{L^*}$, this coincides with $T^*(I^*(C^{\mathcal{I}}(x), D^{\mathcal{I}}(x)), I^*(D^{\mathcal{I}}(x), C^{\mathcal{I}}(x))) \ge_{L^*} (\mu, \nu)$; for non-minimum $t$-norms such as $T^*_{\L}$, the $T^*$-conjunctive bi-implication is a strictly stronger alternative definition.)*
+   $$
+I^*\bigl(C^{\mathcal{I}}(x), D^{\mathcal{I}}(x)\bigr) \sqcap_{L^*} I^*\bigl(D^{\mathcal{I}}(x), C^{\mathcal{I}}(x)\bigr) \ge_{L^*} (\mu, \nu).
+$$
+   *(Remark: Under Zadeh $T^*_Z = \sqcap_{L^*}$, this coincides with $T^*(I^*(C^{\mathcal{I}}(x), D^{\mathcal{I}}(x)), I^*(D^{\mathcal{I}}(x), C^{\mathcal{I}}(x))) \ge_{L^*} (\mu, \nu)$; for non-minimum $t$-norms such as $T^*_{L}$, the $T^*$-conjunctive bi-implication is a strictly stronger alternative definition.)*
 
 3. **IF-ABox Satisfaction:**
    - $\mathcal{I} \models \langle C(a) \succeq (\mu, \nu) \rangle$ iff $C^{\mathcal{I}}(a^{\mathcal{I}}) \ge_{L^*} (\mu, \nu)$.
@@ -228,7 +256,9 @@ Let $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ be an IF-interpr
 ### Worked Example 4.3: Verifying GCI and ABox Satisfaction
 
 Let us test whether $\mathcal{I}_{\text{clin}}$ satisfies the IF-GCI from Example 4.1 under Zadeh IF logic $(T^*_Z, S^*_Z, N^*_s, I^*_{KD})$:
-$$\alpha = \langle \text{COVID19} \sqsubseteq \exists \text{hasSymptom}.\text{HighFever} \sqcap \exists \text{hasLabFinding}.\text{GroundGlassOpacity},\; (0.60, 0.15) \rangle.$$
+$$
+\alpha = \langle \text{COVID19} \sqsubseteq \exists \text{hasSymptom}.\text{HighFever} \sqcap \exists \text{hasLabFinding}.\text{GroundGlassOpacity},\; (0.60, 0.15) \rangle.
+$$
 
 - **At $x = p_1$:**
   - From Example 4.2, $(\exists \text{hasSymptom}.\text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1) = (0.85, 0.05)$.
@@ -265,7 +295,7 @@ Let $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ be an IF-interpr
   - For $\forall R.C$, let $(\mu_y, \nu_y) = I^*(R^{\mathcal{I}}(x, y), C^{\mathcal{I}}(y)) \in L^*$. For every $z \in \Delta^{\mathcal{I}}$, $\inf_y \mu_y \le \mu_z \le 1 - \nu_z$, so $\nu_z \le 1 - \inf_y \mu_y$. Taking the supremum over $z$ yields $\inf_y \mu_y + \sup_z \nu_z \le 1$. Hence $(\forall R.C)^{\mathcal{I}}(x) \in L^*$. $\blacksquare$
 
 **Theorem 4.1 (De Morgan and Quantifier Duality Laws).**
-Let $(T^*, S^*, N^*_s, I^*)$ be an IF logic tuple where $N^*_s(\mu, \nu) = (\nu, \mu)$, $(T^*, S^*, N^*_s)$ satisfies the De Morgan laws $N^*_s(T^*(a, b)) = S^*(N^*_s(a), N^*_s(b))$ and $N^*_s(S^*(a, b)) = T^*(N^*_s(a), N^*_s(b))$, and $I^*(a, b) = S^*(N^*_s(a), b)$ (which holds for both Zadeh logic $(T^*_Z, S^*_Z, N^*_s, I^*_{KD})$ and Łukasiewicz logic $(T^*_{\L}, S^*_{\L}, N^*_s, I^*_{\L})$). Then for all $\mathcal{IF}$-$\mathcal{ALC}$ concepts $C, D$, role $R$, IF-interpretation $\mathcal{I}$, and $x \in \Delta^{\mathcal{I}}$:
+Let $(T^*, S^*, N^*_s, I^*)$ be an IF logic tuple where $N^*_s(\mu, \nu) = (\nu, \mu)$, $(T^*, S^*, N^*_s)$ satisfies the De Morgan laws $N^*_s(T^*(a, b)) = S^*(N^*_s(a), N^*_s(b))$ and $N^*_s(S^*(a, b)) = T^*(N^*_s(a), N^*_s(b))$, and $I^*(a, b) = S^*(N^*_s(a), b)$ (which holds for both Zadeh logic $(T^*_Z, S^*_Z, N^*_s, I^*_{KD})$ and Łukasiewicz logic $(T^*_{L}, S^*_{L}, N^*_s, I^*_{L})$). Then for all $\mathcal{IF}$-$\mathcal{ALC}$ concepts $C, D$, role $R$, IF-interpretation $\mathcal{I}$, and $x \in \Delta^{\mathcal{I}}$:
 1. $(\neg \neg C)^{\mathcal{I}}(x) = C^{\mathcal{I}}(x)$
 2. $(\neg (C \sqcap D))^{\mathcal{I}}(x) = (\neg C \sqcup \neg D)^{\mathcal{I}}(x)$
 3. $(\neg (C \sqcup D))^{\mathcal{I}}(x) = (\neg C \sqcap \neg D)^{\mathcal{I}}(x)$
@@ -277,16 +307,18 @@ Let $(T^*, S^*, N^*_s, I^*)$ be an IF logic tuple where $N^*_s(\mu, \nu) = (\nu,
 (2) $(\neg(C \sqcap D))^{\mathcal{I}}(x) = N^*_s(T^*(C^{\mathcal{I}}(x), D^{\mathcal{I}}(x))) = S^*(N^*_s(C^{\mathcal{I}}(x)), N^*_s(D^{\mathcal{I}}(x))) = (\neg C \sqcup \neg D)^{\mathcal{I}}(x)$.
 (3) Analogous to (2) using $N^*_s(S^*(a, b)) = T^*(N^*_s(a), N^*_s(b))$.
 (4) Let $(\mu_y, \nu_y) = T^*(R^{\mathcal{I}}(x, y), C^{\mathcal{I}}(y))$. Then:
-$$\begin{aligned}
+$$
+\begin{aligned}
 (\neg \exists R.C)^{\mathcal{I}}(x)
 &= N^*_s\!\left(\sup_{y} \mu_y,\; \inf_{y} \nu_y\right)
 = \left(\inf_{y} \nu_y,\; \sup_{y} \mu_y\right) \\
-&= \bigsqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} (\nu_y, \mu_y)
-= \bigsqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} N^*_s\bigl(T^*(R^{\mathcal{I}}(x, y), C^{\mathcal{I}}(y))\bigr) \\
-&= \bigsqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} S^*\bigl(N^*_s(R^{\mathcal{I}}(x, y)),\, N^*_s(C^{\mathcal{I}}(y))\bigr) \\
-&= \bigsqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} I^*\bigl(R^{\mathcal{I}}(x, y),\, (\neg C)^{\mathcal{I}}(y)\bigr)
+&= \sqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} (\nu_y, \mu_y)
+= \sqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} N^*_s\bigl(T^*(R^{\mathcal{I}}(x, y), C^{\mathcal{I}}(y))\bigr) \\
+&= \sqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} S^*\bigl(N^*_s(R^{\mathcal{I}}(x, y)),\, N^*_s(C^{\mathcal{I}}(y))\bigr) \\
+&= \sqcap_{y \in \Delta^{\mathcal{I}}}^{L^*} I^*\bigl(R^{\mathcal{I}}(x, y),\, (\neg C)^{\mathcal{I}}(y)\bigr)
 = (\forall R.\neg C)^{\mathcal{I}}(x).
-\end{aligned}$$
+\end{aligned}
+$$
 (5) Replacing $C$ by $\neg C$ in (4) gives $(\neg \exists R.\neg C)^{\mathcal{I}}(x) = (\forall R.\neg\neg C)^{\mathcal{I}}(x)$, which by (1) equals $(\forall R.C)^{\mathcal{I}}(x)$. Applying $N^*_s$ to both sides and using (1) again on the left-hand side yields $(\exists R.\neg C)^{\mathcal{I}}(x) = (\neg \forall R.C)^{\mathcal{I}}(x)$. $\blacksquare$
 
 **Proposition 4.2 (Embedding of Crisp $\mathcal{ALC}$ and Fuzzy $f$-$\mathcal{ALC}$).**
@@ -303,20 +335,20 @@ Let $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ be an IF-interpr
 ## Chapter Summary
 
 - **Syntax:** $\mathcal{IF}$-$\mathcal{ALC}$ preserves the concept constructors of $\mathcal{ALC}$ ($\top, \bot, A, \neg C, C \sqcap D, C \sqcup D, \exists R.C, \forall R.C$) while annotating TBox axioms $\langle C \sqsubseteq D, (\mu, \nu) \rangle$, $\langle C \equiv D, (\mu, \nu) \rangle$ and ABox assertions $\langle C(a) \succeq (\mu, \nu) \rangle$, $\langle R(a, b) \succeq (\mu, \nu) \rangle$ (and $\preceq$) with degrees in $L^*$.
-- **Semantics:** An IF-interpretation $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ maps atomic concepts and roles into $L^*$, and evaluates complex concepts using an IF logic tuple $(T^*, S^*, N^*, I^*)$ together with the complete lattice join $\bigsqcup^{L^*}$ (for $\exists$) and meet $\bigsqcap^{L^*}$ (for $\forall$).
+- **Semantics:** An IF-interpretation $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ maps atomic concepts and roles into $L^*$, and evaluates complex concepts using an IF logic tuple $(T^*, S^*, N^*, I^*)$ together with the complete lattice join $\bigsqcup^{L^*}$ (for $\exists$) and meet $\sqcap^{L^*}$ (for $\forall$).
 - **Metatheory:** Concept evaluation is closed in $L^*$ (Proposition 4.1), satisfies De Morgan and quantifier duality laws under standard De Morgan IF tuples such as Zadeh and Łukasiewicz logic (Theorem 4.1), and strictly generalizes both $f$-$\mathcal{ALC}$ and crisp $\mathcal{ALC}$ when hesitation $\pi = 0$ (Proposition 4.2).
 
 ---
 
 ## Exercises
 
-1. **Concept Evaluation under Multiple Logics:** Using $\mathcal{I}_{\text{clin}}$ from Worked Example 4.2, compute $(\exists \text{hasLabFinding}.\text{GroundGlassOpacity})^{\mathcal{I}_{\text{clin}}}(p_2)$ and $(\forall \text{hasLabFinding}.\text{GroundGlassOpacity})^{\mathcal{I}_{\text{clin}}}(p_2)$ under both Zadeh IF logic $(T^*_Z, I^*_{KD})$ and Łukasiewicz IF logic $(T^*_{\L}, I^*_{\L})$. Compare the resulting hesitation degrees $\pi$.
+1. **Concept Evaluation under Multiple Logics:** Using $\mathcal{I}_{\text{clin}}$ from Worked Example 4.2, compute $(\exists \text{hasLabFinding}.\text{GroundGlassOpacity})^{\mathcal{I}_{\text{clin}}}(p_2)$ and $(\forall \text{hasLabFinding}.\text{GroundGlassOpacity})^{\mathcal{I}_{\text{clin}}}(p_2)$ under both Zadeh IF logic $(T^*_Z, I^*_{KD})$ and Łukasiewicz IF logic $(T^*_{L}, I^*_{L})$. Compare the resulting hesitation degrees $\pi$.
 
 2. **Duality Verification:** Using $\mathcal{I}_{\text{clin}}$ and Zadeh IF logic $(T^*_Z, S^*_Z, N^*_s, I^*_{KD})$, explicitly compute $(\neg \exists \text{hasSymptom}.\text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1)$ and $(\forall \text{hasSymptom}.\neg \text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1)$ to verify Theorem 4.1(4) numerically.
 
 3. **IF-GCI Satisfaction:** Check whether $\mathcal{I}_{\text{clin}}$ satisfies $\langle \text{ViralPneumonia} \sqcap \text{BacterialPneumonia} \sqsubseteq \bot,\; (0.70, 0.20) \rangle$ under:
    (a) Zadeh IF logic $(T^*_Z, I^*_{KD})$, and
-   (b) Łukasiewicz IF logic $(T^*_{\L}, I^*_{\L})$.
+   (b) Łukasiewicz IF logic $(T^*_{L}, I^*_{L})$.
 
 4. **Hesitation Monotonicity:** Suppose $\pi_A^{\mathcal{I}}(x) = 0.30$ and $\pi_B^{\mathcal{I}}(x) = 0.40$. What are the minimum and maximum possible values of $\pi_{(A \sqcap B)}^{\mathcal{I}}(x)$ under $T^*_Z$? Construct concrete pairs $A^{\mathcal{I}}(x), B^{\mathcal{I}}(x) \in L^*$ achieving each bound.
 

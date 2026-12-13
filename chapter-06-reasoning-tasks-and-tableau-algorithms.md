@@ -7,7 +7,7 @@ By the end of this chapter, you will be able to:
 1. **Formulate** the core automated reasoning tasks for $\mathcal{IF}$-$\mathcal{ALC}$ knowledge bases—consistency, concept satisfiability, subsumption, and instance checking—and **compute** Best Intuitionistic Fuzzy Degree Bounds (BIFB: $\text{glb}$ and $\text{lub}$).
 2. **Reduce** IF-subsumption, IF-instance checking, and BIFB optimization queries to IF-KB consistency checks.
 3. **Transform** arbitrary $\mathcal{IF}$-$\mathcal{ALC}$ concepts and IF-GCIs into Negation Normal Form (NNF) under standard negation $N^*_s$.
-4. **Construct** an IF-completion forest $\mathcal{F} = (V, E, \mathcal{L}, \mathcal{C})$ and **apply** the $\mathcal{IF}$-$\mathcal{ALC}$ tableau expansion rules under Zadeh ($T^*_{\min}, S^*_{\max}$) and Łukasiewicz ($T^*_{\L}, S^*_{\L}$) semantics, together with clash and blocking conditions.
+4. **Construct** an IF-completion forest $\mathcal{F} = (V, E, \mathcal{L}, \mathcal{C})$ and **apply** the $\mathcal{IF}$-$\mathcal{ALC}$ tableau expansion rules under Zadeh ($T^*_{\min}, S^*_{\max}$) and Łukasiewicz ($T^*_{L}, S^*_{L}$) semantics, together with clash and blocking conditions.
 5. **Prove** termination, soundness, and completeness of the $\mathcal{IF}$-$\mathcal{ALC}$ tableau calculus.
 6. **Translate** the symbolic constraint system $\mathcal{C}$ of a clash-free, complete forest into a Mixed-Integer Linear Program (MILP) to decide consistency and solve BIFB queries.
 
@@ -25,7 +25,9 @@ Let $\mathcal{K} = (\mathcal{T}, \mathcal{A})$ be an $\mathcal{IF}$-$\mathcal{AL
 1. **IF-KB Consistency (Satisfiability):** $\mathcal{K}$ is **consistent** (or **satisfiable**) if there exists at least one IF-interpretation $\mathcal{I} = (\Delta^{\mathcal{I}}, \cdot^{\mathcal{I}})$ such that $\mathcal{I} \models \mathcal{K}$.
 2. **IF-Concept Satisfiability:** $C$ is **$L^*$-satisfiable to degree $(\mu, \nu)$** with respect to $\mathcal{K}$ if there exists a model $\mathcal{I} \models \mathcal{K}$ and a domain element $x \in \Delta^{\mathcal{I}}$ such that $C^{\mathcal{I}}(x) \ge_{L^*} (\mu, \nu)$.
 3. **IF-Subsumption:** $D$ **subsumes** $C$ to degree $(\mu, \nu)$ with respect to $\mathcal{K}$, written $\mathcal{K} \models \langle C \sqsubseteq D, (\mu, \nu) \rangle$, if every model $\mathcal{I} \models \mathcal{K}$ satisfies $\mathcal{I} \models \langle C \sqsubseteq D, (\mu, \nu) \rangle$; that is,
-   $$I^*\bigl(C^{\mathcal{I}}(x),\, D^{\mathcal{I}}(x)\bigr) \ge_{L^*} (\mu, \nu) \quad \text{for all } x \in \Delta^{\mathcal{I}}.$$
+   $$
+I^*\bigl(C^{\mathcal{I}}(x),\, D^{\mathcal{I}}(x)\bigr) \ge_{L^*} (\mu, \nu) \quad \text{for all } x \in \Delta^{\mathcal{I}}.
+$$
 4. **IF-Instance Checking:** Individual $a$ is an **instance** of $C$ to degree at least $(\mu, \nu)$ (respectively, at most $(\mu, \nu)$) with respect to $\mathcal{K}$, written $\mathcal{K} \models \langle C(a) \succeq (\mu, \nu) \rangle$ (respectively, $\mathcal{K} \models \langle C(a) \preceq (\mu, \nu) \rangle$), if every model $\mathcal{I} \models \mathcal{K}$ satisfies $C^{\mathcal{I}}(a^{\mathcal{I}}) \ge_{L^*} (\mu, \nu)$ (respectively, $C^{\mathcal{I}}(a^{\mathcal{I}}) \le_{L^*} (\mu, \nu)$).
 
 ### Worked Example 6.1: ICU Emergency Admission Triage Knowledge Base
@@ -62,14 +64,22 @@ In crisp $\mathcal{ALC}$, instance checking is a yes/no question. In $\mathcal{I
 Let $\mathcal{K} = (\mathcal{T}, \mathcal{A})$ be a consistent $\mathcal{IF}$-$\mathcal{ALC}$ knowledge base, $C, D$ be concepts, and $a \in N_I$.
 
 1. The **Greatest Lower Bound** ($\text{glb}$) of $C(a)$ with respect to $\mathcal{K}$ is the lattice supremum of all entailed lower-bound degrees:
-   $$\text{glb}(\mathcal{K}, C(a)) = \bigsqcup_{\le_{L^*}} \bigl\{ (\mu, \nu) \in L^* \;\big|\; \mathcal{K} \models \langle C(a) \succeq (\mu, \nu) \rangle \bigr\} = \Bigl(\sup \bigl\{\mu \;\big|\; \mathcal{K} \models \langle C(a) \succeq (\mu, 0) \rangle \bigr\},\; \inf \bigl\{\nu \;\big|\; \mathcal{K} \models \langle C(a) \succeq (0, \nu) \rangle \bigr\}\Bigr).$$
+   $$
+\text{glb}(\mathcal{K}, C(a)) = \bigsqcup_{\le_{L^*}} \bigl\{ (\mu, \nu) \in L^* \;\big|\; \mathcal{K} \models \langle C(a) \succeq (\mu, \nu) \rangle \bigr\} = \Bigl(\sup \bigl\{\mu \;\big|\; \mathcal{K} \models \langle C(a) \succeq (\mu, 0) \rangle \bigr\},\; \inf \bigl\{\nu \;\big|\; \mathcal{K} \models \langle C(a) \succeq (0, \nu) \rangle \bigr\}\Bigr).
+$$
 2. The **Least Upper Bound** ($\text{lub}$) of $C(a)$ with respect to $\mathcal{K}$ is the lattice infimum of all entailed upper-bound degrees:
-   $$\text{lub}(\mathcal{K}, C(a)) = \bigsqcap_{\le_{L^*}} \bigl\{ (\mu, \nu) \in L^* \;\big|\; \mathcal{K} \models \langle C(a) \preceq (\mu, \nu) \rangle \bigr\} = \Bigl(\inf \bigl\{\mu \;\big|\; \mathcal{K} \models \langle C(a) \preceq (\mu, 0) \rangle \bigr\},\; \sup \bigl\{\nu \;\big|\; \mathcal{K} \models \langle C(a) \preceq (1 - \nu, \nu) \rangle \bigr\}\Bigr).$$
+   $$
+\text{lub}(\mathcal{K}, C(a)) = \sqcap_{\le_{L^*}} \bigl\{ (\mu, \nu) \in L^* \;\big|\; \mathcal{K} \models \langle C(a) \preceq (\mu, \nu) \rangle \bigr\} = \Bigl(\inf \bigl\{\mu \;\big|\; \mathcal{K} \models \langle C(a) \preceq (\mu, 0) \rangle \bigr\},\; \sup \bigl\{\nu \;\big|\; \mathcal{K} \models \langle C(a) \preceq (1 - \nu, \nu) \rangle \bigr\}\Bigr).
+$$
 3. Analogously, the **Greatest Lower Bound for Subsumption** is:
-   $$\text{glb}(\mathcal{K}, C \sqsubseteq D) = \bigsqcup_{\le_{L^*}} \bigl\{ (\mu, \nu) \in L^* \;\big|\; \mathcal{K} \models \langle C \sqsubseteq D, (\mu, \nu) \rangle \bigr\}.$$
+   $$
+\text{glb}(\mathcal{K}, C \sqsubseteq D) = \bigsqcup_{\le_{L^*}} \bigl\{ (\mu, \nu) \in L^* \;\big|\; \mathcal{K} \models \langle C \sqsubseteq D, (\mu, \nu) \rangle \bigr\}.
+$$
 
 Observe why $\text{glb}(\mathcal{K}, C(a))$ is guaranteed to belong to $L^*$: if $\mu^* = \sup\{\mu \mid \mathcal{K} \models \langle C(a) \succeq (\mu, 0)\rangle\}$ and $\nu^* = \inf\{\nu \mid \mathcal{K} \models \langle C(a) \succeq (0, \nu)\rangle\}$, then in *every* model $\mathcal{I} \models \mathcal{K}$, we have $\mu^* \le \mu_C^{\mathcal{I}}(a^{\mathcal{I}}) \le 1 - \nu_C^{\mathcal{I}}(a^{\mathcal{I}})$. Taking the supremum of $\nu_C^{\mathcal{I}}(a^{\mathcal{I}})$ over all models yields $\mu^* \le 1 - \nu^*$, so $\mu^* + \nu^* \le 1$ and $(\mu^*, \nu^*) \in L^*$. Equivalently:
-$$\text{glb}(\mathcal{K}, C(a)) = \Bigl(\inf_{\mathcal{I} \models \mathcal{K}} \mu_C^{\mathcal{I}}(a^{\mathcal{I}}),\; \sup_{\mathcal{I} \models \mathcal{K}} \nu_C^{\mathcal{I}}(a^{\mathcal{I}})\Bigr), \qquad \text{lub}(\mathcal{K}, C(a)) = \Bigl(\sup_{\mathcal{I} \models \mathcal{K}} \mu_C^{\mathcal{I}}(a^{\mathcal{I}}),\; \inf_{\mathcal{I} \models \mathcal{K}} \nu_C^{\mathcal{I}}(a^{\mathcal{I}})\Bigr).$$
+$$
+\text{glb}(\mathcal{K}, C(a)) = \Bigl(\inf_{\mathcal{I} \models \mathcal{K}} \mu_C^{\mathcal{I}}(a^{\mathcal{I}}),\; \sup_{\mathcal{I} \models \mathcal{K}} \nu_C^{\mathcal{I}}(a^{\mathcal{I}})\Bigr), \qquad \text{lub}(\mathcal{K}, C(a)) = \Bigl(\sup_{\mathcal{I} \models \mathcal{K}} \mu_C^{\mathcal{I}}(a^{\mathcal{I}}),\; \inf_{\mathcal{I} \models \mathcal{K}} \nu_C^{\mathcal{I}}(a^{\mathcal{I}})\Bigr).
+$$
 
 If $\mathcal{K}$ contains no upper-bound constraints on $C(a)$, then $\text{lub}(\mathcal{K}, C(a)) = (1, 0) = 1_{L^*}$; if $\mathcal{K}$ contains no lower-bound constraints on $C(a)$, then $\text{glb}(\mathcal{K}, C(a)) = (0, 1) = 0_{L^*}$.
 
@@ -118,7 +128,8 @@ To decide IF-KB consistency, we generalize the classical $\mathcal{ALC}$ tableau
 
 **Definition 6.3 (Negation Normal Form for $\mathcal{IF}$-$\mathcal{ALC}$).**
 An $\mathcal{IF}$-$\mathcal{ALC}$ concept is in **Negation Normal Form (NNF)** if the negation operator $\neg$ appears only directly in front of atomic concept names $A \in N_C$. Under standard negation $N^*_s(\mu, \nu) = (\nu, \mu)$ and dual $(T^*, S^*)$ satisfying De Morgan and quantifier duality laws (Theorem 4.1), the NNF transformation $\text{nnf}(\cdot)$ is defined recursively as:
-$$\begin{aligned}
+$$
+\begin{aligned}
 \text{nnf}(A) &= A, & \text{nnf}(\neg A) &= \neg A \quad (A \in N_C), \\
 \text{nnf}(\top) &= \top, & \text{nnf}(\neg \top) &= \bot, \\
 \text{nnf}(\bot) &= \bot, & \text{nnf}(\neg \bot) &= \top, \\
@@ -127,7 +138,8 @@ $$\begin{aligned}
 \text{nnf}(C \sqcup D) &= \text{nnf}(C) \sqcup \text{nnf}(D), & \text{nnf}(\neg(C \sqcup D)) &= \text{nnf}(\neg C) \sqcap \text{nnf}(\neg D), \\
 \text{nnf}(\exists R.C) &= \exists R.\text{nnf}(C), & \text{nnf}(\neg \exists R.C) &= \forall R.\text{nnf}(\neg C), \\
 \text{nnf}(\forall R.C) &= \forall R.\text{nnf}(C), & \text{nnf}(\neg \forall R.C) &= \exists R.\text{nnf}(\neg C).
-\end{aligned}$$
+\end{aligned}
+$$
 Every IF-GCI $\langle C \sqsubseteq D, (\mu, \nu) \rangle \in \mathcal{T}$ is rewritten into its NNF disjunctive form $\langle \text{nnf}(\neg C) \sqcup \text{nnf}(D), (\mu, \nu) \rangle$, and every IF-equivalence $\langle C \equiv D, (\mu, \nu) \rangle$ is replaced by the two IF-GCIs $\langle C \sqsubseteq D, (\mu, \nu) \rangle$ and $\langle D \sqsubseteq C, (\mu, \nu) \rangle$.
 
 By Theorem 4.1, $\text{nnf}(C)^{\mathcal{I}}(x) = C^{\mathcal{I}}(x)$ for every IF-interpretation $\mathcal{I}$ and $x \in \Delta^{\mathcal{I}}$ under both Zadeh and Łukasiewicz semantics. Moreover, $\text{nnf}(C)$ is computable in linear time $O(|C|)$.
@@ -138,11 +150,17 @@ Let $\text{sub}(\mathcal{K})$ denote the set of all subconcepts (in NNF) appeari
 
 In $\mathcal{K}_{\text{ICU}}$ (Example 6.1):
 1. GCI 1: $\langle \text{AcuteHypoxemia} \sqcap \exists \text{hasLabMarker}.\text{ElevatedLactate} \sqsubseteq \text{OrganDysfunction},\; (0.85, 0.05) \rangle$ transforms to:
-   $$G_1 = \text{nnf}\bigl(\neg(\text{AcuteHypoxemia} \sqcap \exists \text{hasLabMarker}.\text{ElevatedLactate})\bigr) \sqcup \text{OrganDysfunction}$$
-   $$= \bigl(\neg\text{AcuteHypoxemia} \sqcup \forall \text{hasLabMarker}.\neg\text{ElevatedLactate}\bigr) \sqcup \text{OrganDysfunction},$$
+   $$
+G_1 = \text{nnf}\bigl(\neg(\text{AcuteHypoxemia} \sqcap \exists \text{hasLabMarker}.\text{ElevatedLactate})\bigr) \sqcup \text{OrganDysfunction}
+$$
+   $$
+= \bigl(\neg\text{AcuteHypoxemia} \sqcup \forall \text{hasLabMarker}.\neg\text{ElevatedLactate}\bigr) \sqcup \text{OrganDysfunction},
+$$
    constrained at every individual $v$ by $G_1(v) \succeq (0.85, 0.05)$.
 2. GCI 2: $\langle \text{OrganDysfunction} \sqsubseteq \text{UrgentICUAdmission},\; (0.90, 0.05) \rangle$ transforms to:
-   $$G_2 = \neg\text{OrganDysfunction} \sqcup \text{UrgentICUAdmission},$$
+   $$
+G_2 = \neg\text{OrganDysfunction} \sqcup \text{UrgentICUAdmission},
+$$
    constrained at every individual $v$ by $G_2(v) \succeq (0.90, 0.05)$.
 
 ---
@@ -162,7 +180,9 @@ An **IF-completion forest** (or **constraint system**) for an NNF-normalized kno
    - For each node $v \in V$ and concept $C \in \mathcal{L}(v)$, a pair of variables $x_{v, C} = (x_{v, C}^\mu, x_{v, C}^\nu)$,
    - For each edge $(u, v) \in E$ with $\mathcal{L}(u, v) = R$, a pair of variables $x_{(u, v), R} = (x_{(u, v), R}^\mu, x_{(u, v), R}^\nu)$,
    subject to the **lattice validity constraints** for every variable pair $(x^\mu, x^\nu)$:
-   $$x^\mu \ge 0, \qquad x^\nu \ge 0, \qquad x^\mu + x^\nu \le 1.$$
+   $$
+x^\mu \ge 0, \qquad x^\nu \ge 0, \qquad x^\mu + x^\nu \le 1.
+$$
 
 **Initialization:** Given $\mathcal{K} = (\mathcal{T}, \mathcal{A})$ in NNF, the initial completion forest $\mathcal{F}_0 = (V_0, E_0, \mathcal{L}_0, \mathcal{C}_0)$ is constructed as follows:
 - $V_0 = \{v_a \mid a \in N_I(\mathcal{A})\}$.
@@ -177,17 +197,21 @@ An **IF-completion forest** (or **constraint system**) for an NNF-normalized kno
 
 We now define the expansion rules that transform $\mathcal{F} = (V, E, \mathcal{L}, \mathcal{C})$ by decomposing complex concepts and propagating TBox axioms. To unify Zadeh and Łukasiewicz semantics cleanly, we write $x_1 = T^*(x_2, x_3)$ and $x_1 = S^*(x_2, x_3)$ to denote the corresponding componentwise equations:
 - **Under Zadeh semantics** $(T^*_{\min}, S^*_{\max}, N^*_s, I^*_{KD})$:
-  $$\begin{aligned}
+  $$
+\begin{aligned}
   x_1 = T^*_{\min}(x_2, x_3) &\iff x_1^\mu = \min(x_2^\mu, x_3^\mu),\quad x_1^\nu = \max(x_2^\nu, x_3^\nu), \\
   x_1 = S^*_{\max}(x_2, x_3) &\iff x_1^\mu = \max(x_2^\mu, x_3^\mu),\quad x_1^\nu = \min(x_2^\nu, x_3^\nu), \\
   x_1 = I^*_{KD}(x_2, x_3) &\iff x_1^\mu = \max(x_2^\nu, x_3^\mu),\quad x_1^\nu = \min(x_2^\mu, x_3^\nu).
-  \end{aligned}$$
-- **Under Łukasiewicz semantics** $(T^*_{\L}, S^*_{\L}, N^*_s, I^*_{\L})$:
-  $$\begin{aligned}
-  x_1 = T^*_{\L}(x_2, x_3) &\iff x_1^\mu = \max(0,\, x_2^\mu + x_3^\mu - 1),\quad x_1^\nu = \min(1,\, x_2^\nu + x_3^\nu), \\
-  x_1 = S^*_{\L}(x_2, x_3) &\iff x_1^\mu = \min(1,\, x_2^\mu + x_3^\mu),\quad x_1^\nu = \max(0,\, x_2^\nu + x_3^\nu - 1), \\
-  x_1 = I^*_{\L}(x_2, x_3) &\iff x_1^\mu = \min(1,\, x_2^\nu + x_3^\mu),\quad x_1^\nu = \max(0,\, x_2^\mu + x_3^\nu - 1).
-  \end{aligned}$$
+  \end{aligned}
+$$
+- **Under Łukasiewicz semantics** $(T^*_{L}, S^*_{L}, N^*_s, I^*_{L})$:
+  $$
+\begin{aligned}
+  x_1 = T^*_{L}(x_2, x_3) &\iff x_1^\mu = \max(0,\, x_2^\mu + x_3^\mu - 1),\quad x_1^\nu = \min(1,\, x_2^\nu + x_3^\nu), \\
+  x_1 = S^*_{L}(x_2, x_3) &\iff x_1^\mu = \min(1,\, x_2^\mu + x_3^\mu),\quad x_1^\nu = \max(0,\, x_2^\nu + x_3^\nu - 1), \\
+  x_1 = I^*_{L}(x_2, x_3) &\iff x_1^\mu = \min(1,\, x_2^\nu + x_3^\mu),\quad x_1^\nu = \max(0,\, x_2^\mu + x_3^\nu - 1).
+  \end{aligned}
+$$
 
 **Definition 6.5 (Tableau Expansion Rules for $\mathcal{IF}$-$\mathcal{ALC}$).**
 Let $\mathcal{F} = (V, E, \mathcal{L}, \mathcal{C})$ be an IF-completion forest. A node $v \in V$ is **indirectly blocked** if any of its ancestors is blocked (Definition 6.6 below); otherwise it is **active** (or **unblocked**). The expansion rules are:
@@ -202,7 +226,9 @@ Let $\mathcal{F} = (V, E, \mathcal{L}, \mathcal{C})$ be an IF-completion forest.
 
 3. **$\exists$-rule:** If $\exists R.C \in \mathcal{L}(v)$, $v$ is not blocked, and the $\exists$-rule has not yet been applied to $(v, \exists R.C)$, then:
    - **Witness generation:** Create a fresh generated node $w \notin V$ with $\mathcal{L}(w) = \{C\}$, add edge $(v, w)$ to $E$ with $\mathcal{L}(v, w) = R$, and add to $\mathcal{C}$:
-     $$x_{v, \exists R.C} = T^*\bigl(x_{(v, w), R},\, x_{w, C}\bigr).$$
+     $$
+x_{v, \exists R.C} = T^*\bigl(x_{(v, w), R},\, x_{w, C}\bigr).
+$$
    - **Supremum consistency across existing $R$-neighbors:** For every other $R$-successor $u$ of $v$ (i.e., $(v, u) \in E$ with $\mathcal{L}(v, u) = R$), add $C$ to $\mathcal{L}(u)$ and add $T^*(x_{(v, u), R}, x_{u, C}) \le_{L^*} x_{v, \exists R.C}$ to $\mathcal{C}$.
 
 4. **$\forall$-rule:** If $\forall R.C \in \mathcal{L}(v)$, $v$ is not blocked, and there exists an $R$-successor $u$ of $v$ (i.e., $(v, u) \in E$ with $\mathcal{L}(v, u) = R$) such that $I^*(x_{(v, u), R}, x_{u, C}) \ge_{L^*} x_{v, \forall R.C}$ is not yet in $\mathcal{C}$, then:
@@ -240,7 +266,9 @@ Let us apply the initialization and expansion rules of Definition 6.5 to $\mathc
    - Expanding $G_1$ adds $\neg\text{AH} \sqcup \forall\text{hasLabMarker}.\neg\text{EL}$ and $\text{OD}$ to $\mathcal{L}(v_a)$, then adds $\neg\text{AH}$ and $\forall\text{hasLabMarker}.\neg\text{EL}$ to $\mathcal{L}(v_a)$.
    - The $\neg$-rule sets $x_{v_a, \neg\text{AH}}^\mu = x_{v_a, \text{AH}}^\nu \le 0.10$ and $x_{v_a, \neg\text{AH}}^\nu = x_{v_a, \text{AH}}^\mu \ge 0.80$.
    - The $\forall$-rule applies to $\forall\text{hasLabMarker}.\neg\text{EL} \in \mathcal{L}(v_a)$ along edge $(v_a, v_l)$, adding $\neg\text{EL}$ to $\mathcal{L}(v_l)$ and the constraint:
-     $$x_{v_a, \forall\text{hasLabMarker}.\neg\text{EL}} \le_{L^*} I^*\bigl(x_{(v_a, v_l), \text{hasLabMarker}},\; x_{v_l, \neg\text{EL}}\bigr),$$
+     $$
+x_{v_a, \forall\text{hasLabMarker}.\neg\text{EL}} \le_{L^*} I^*\bigl(x_{(v_a, v_l), \text{hasLabMarker}},\; x_{v_l, \neg\text{EL}}\bigr),
+$$
      where $x_{v_l, \neg\text{EL}}^\mu = x_{v_l, \text{EL}}^\nu \le 0.15$ and $x_{v_l, \neg\text{EL}}^\nu = x_{v_l, \text{EL}}^\mu \ge 0.75$.
    - Expanding $G_2$ adds $\neg\text{OD}$ and $\text{UIA}$ to $\mathcal{L}(v_a)$, with $x_{v_a, \neg\text{OD}}^\mu = x_{v_a, \text{OD}}^\nu$ and $x_{v_a, \neg\text{OD}}^\nu = x_{v_a, \text{OD}}^\mu$.
 
@@ -273,7 +301,9 @@ Let $\mathcal{F} = (V, E, \mathcal{L}, \mathcal{C})$ be an IF-completion forest.
    - **Negation contradiction:** $\mathcal{C}$ forces $x_{v, \neg A}^\mu \ne x_{v, A}^\nu$ or $x_{v, \neg A}^\nu \ne x_{v, A}^\mu$.
 
 2. **Blocking Condition (Subset Blocking):** A generated (non-root) node $v \in V$ is **directly blocked** by an ancestor $u \in V$ if:
-   $$\mathcal{L}(v) \subseteq \mathcal{L}(u).$$
+   $$
+\mathcal{L}(v) \subseteq \mathcal{L}(u).
+$$
    A node $v$ is **blocked** if it is directly blocked or if its parent (or any ancestor) is blocked (i.e., **indirectly blocked**). No expansion rules are applied to blocked nodes.
 
 3. **Complete Forest:** $\mathcal{F}$ is **complete** if no expansion rule in Definition 6.5 is applicable to any unblocked node in $\mathcal{F}$.
@@ -306,26 +336,36 @@ Every variable $x \in [0, 1]$ is continuous, and we introduce binary indicator v
 
 1. **Lattice Validity & Atomic Negation (Linear):**
    For every variable pair $(x^\mu, x^\nu)$:
-   $$0 \le x^\mu \le 1, \qquad 0 \le x^\nu \le 1, \qquad x^\mu + x^\nu \le 1.$$
+   $$
+0 \le x^\mu \le 1, \qquad 0 \le x^\nu \le 1, \qquad x^\mu + x^\nu \le 1.
+$$
    For atomic negation $\neg A$: $x_{v, \neg A}^\mu = x_{v, A}^\nu$ and $x_{v, \neg A}^\nu = x_{v, A}^\mu$.
 
 2. **Zadeh Semantics ($T^*_{\min}, S^*_{\max}, I^*_{KD}$):**
    - **Minimum $z = \min(a, b)$** with binary variable $\delta \in \{0, 1\}$:
-     $$z \le a, \qquad z \le b, \qquad z \ge a - (1 - \delta), \qquad z \ge b - \delta.$$
+     $$
+z \le a, \qquad z \le b, \qquad z \ge a - (1 - \delta), \qquad z \ge b - \delta.
+$$
      *(If $\delta = 1$, $z = a \le b$; if $\delta = 0$, $z = b \le a$.)*
    - **Maximum $z = \max(a, b)$** with binary variable $\delta \in \{0, 1\}$:
-     $$z \ge a, \qquad z \ge b, \qquad z \le a + (1 - \delta), \qquad z \le b + \delta.$$
+     $$
+z \ge a, \qquad z \ge b, \qquad z \le a + (1 - \delta), \qquad z \le b + \delta.
+$$
      *(If $\delta = 1$, $z = a \ge b$; if $\delta = 0$, $z = b \ge a$.)*
    - These two gadgets immediately encode $T^*_{\min}$ ($z^\mu = \min(a^\mu, b^\mu),\; z^\nu = \max(a^\nu, b^\nu)$), $S^*_{\max}$ ($z^\mu = \max(a^\mu, b^\mu),\; z^\nu = \min(a^\nu, b^\nu)$), and $I^*_{KD}$ ($z^\mu = \max(a^\nu, b^\mu),\; z^\nu = \min(a^\mu, b^\nu)$).
 
-3. **Łukasiewicz Semantics ($T^*_{\L}, S^*_{\L}, I^*_{\L}$):**
+3. **Łukasiewicz Semantics ($T^*_{L}, S^*_{L}, I^*_{L}$):**
    - **Bounded product $z = \max(0, a + b - 1)$** with binary variable $\delta \in \{0, 1\}$:
-     $$z \ge 0, \qquad z \ge a + b - 1, \qquad z \le \delta, \qquad z \le a + b - 1 + (1 - \delta).$$
+     $$
+z \ge 0, \qquad z \ge a + b - 1, \qquad z \le \delta, \qquad z \le a + b - 1 + (1 - \delta).
+$$
      *(If $\delta = 0$, $z = 0 \ge a+b-1$; if $\delta = 1$, $z = a+b-1 \ge 0$.)*
    - **Bounded sum $z = \min(1, a + b)$** with binary variable $\delta \in \{0, 1\}$:
-     $$z \le 1, \qquad z \le a + b, \qquad z \ge 1 - \delta, \qquad z \ge a + b - (1 - \delta).$$
+     $$
+z \le 1, \qquad z \le a + b, \qquad z \ge 1 - \delta, \qquad z \ge a + b - (1 - \delta).
+$$
      *(If $\delta = 0$, $z = 1 \le a+b$; if $\delta = 1$, $z = a+b \le 1$.)*
-   - These two gadgets encode $T^*_{\L}$, $S^*_{\L}$, and $I^*_{\L}$ exactly.
+   - These two gadgets encode $T^*_{L}$, $S^*_{L}$, and $I^*_{L}$ exactly.
 
 4. **Computing BIFB via MILP Objectives:**
    Given a clash-free, complete forest $\mathcal{F}$ with MILP constraint set $\mathcal{M}(\mathcal{C})$:
@@ -340,11 +380,15 @@ We now take the completion forest from Example 6.3 and compute $\text{glb}(\math
 
 Let $r = x_{(v_a, v_l), \text{hasLabMarker}}$, $e = x_{v_l, \text{EL}}$, $a = x_{v_a, \text{AH}}$, $d = x_{v_a, \text{OD}}$, and $u = x_{v_a, \text{UIA}}$.
 From $\mathcal{A}_{\text{ICU}}$:
-$$r^\mu \ge 0.90,\; r^\nu \le 0.05; \qquad e^\mu \ge 0.75,\; e^\nu \le 0.15; \qquad a^\mu \ge 0.80,\; a^\nu \le 0.10.$$
+$$
+r^\mu \ge 0.90,\; r^\nu \le 0.05; \qquad e^\mu \ge 0.75,\; e^\nu \le 0.15; \qquad a^\mu \ge 0.80,\; a^\nu \le 0.10.
+$$
 From $\mathcal{T}_{\text{ICU}}$ at $v_a$:
 - $G_1$: $S^*\bigl(S^*(N^*_s(a),\, I^*(r, e')),\, d\bigr) \ge_{L^*} (0.85, 0.05)$, where $e' = N^*_s(e) = (e^\nu, e^\mu)$.
   Notice that by De Morgan and quantifier duality, $S^*(N^*_s(a), I^*(r, N^*_s(e))) = N^*_s\bigl(T^*(a, T^*(r, e))\bigr)$! Let $w = T^*(a, T^*(r, e))$ be the antecedent degree of GCI 1 at $v_a$. Then $G_1$ simplifies to:
-  $$I^*(w, d) \ge_{L^*} (0.85, 0.05).$$
+  $$
+I^*(w, d) \ge_{L^*} (0.85, 0.05).
+$$
 - $G_2$: $I^*(d, u) \ge_{L^*} (0.90, 0.05)$.
 
 #### Case A: Zadeh Semantics $(T^*_{\min}, S^*_{\max}, N^*_s, I^*_{KD})$
@@ -359,23 +403,27 @@ From $\mathcal{T}_{\text{ICU}}$ at $v_a$:
    - $\max(d^\nu, u^\mu) \ge 0.90$. Since $d^\nu \le 0.05 < 0.90$, we must have $u^\mu \ge 0.90$.
    - $\min(d^\mu, u^\nu) \le 0.05$. Since $d^\mu \ge 0.85 > 0.05$, we must have $u^\nu \le 0.05$.
 4. **MILP Optimum (Zadeh):**
-   $$\text{glb}_Z\bigl(\mathcal{K}_{\text{ICU}}, \text{UrgentICUAdmission}(\text{patient\_alex})\bigr) = (0.90,\, 0.05) \quad (\pi = 0.05).$$
+   $$
+\text{glb}_Z\bigl(\mathcal{K}_{\text{ICU}}, \text{UrgentICUAdmission}(\text{patient\_alex})\bigr) = (0.90,\, 0.05) \quad (\pi = 0.05).
+$$
 
-#### Case B: Łukasiewicz Semantics $(T^*_{\L}, S^*_{\L}, N^*_s, I^*_{\L})$
+#### Case B: Łukasiewicz Semantics $(T^*_{L}, S^*_{L}, N^*_s, I^*_{L})$
 1. **Antecedent $w$:**
-   - $T^*_{\L}(r, e) \ge_{L^*} (\max(0, 0.90 + 0.75 - 1),\, \min(1, 0.05 + 0.15)) = (0.65, 0.20)$.
-   - $w = T^*_{\L}(a, T^*_{\L}(r, e)) \ge_{L^*} (\max(0, 0.80 + 0.65 - 1),\, \min(1, 0.10 + 0.20)) = (0.45, 0.30)$, so $w^\mu \ge 0.45$ and $w^\nu \le 0.30$.
-2. **GCI 1 ($I^*_{\L}(w, d) \ge_{L^*} (0.85, 0.05)$):**
+   - $T^*_{L}(r, e) \ge_{L^*} (\max(0, 0.90 + 0.75 - 1),\, \min(1, 0.05 + 0.15)) = (0.65, 0.20)$.
+   - $w = T^*_{L}(a, T^*_{L}(r, e)) \ge_{L^*} (\max(0, 0.80 + 0.65 - 1),\, \min(1, 0.10 + 0.20)) = (0.45, 0.30)$, so $w^\mu \ge 0.45$ and $w^\nu \le 0.30$.
+2. **GCI 1 ($I^*_{L}(w, d) \ge_{L^*} (0.85, 0.05)$):**
    - $\min(1, w^\nu + d^\mu) \ge 0.85 \implies d^\mu \ge 0.85 - w^\nu \ge 0.85 - 0.30 = 0.55$.
    - $\max(0, w^\mu + d^\nu - 1) \le 0.05 \implies d^\nu \le 1.05 - w^\mu \le 1.05 - 0.45 = 0.60$.
    - Combined with lattice validity $d^\mu + d^\nu \le 1$ and $d^\mu \ge 0.55$, we obtain $d^\nu \le 1 - 0.55 = 0.45$.
    - Thus $d^\mu \ge 0.55$ and $d^\nu \le 0.45$.
-3. **GCI 2 ($I^*_{\L}(d, u) \ge_{L^*} (0.90, 0.05)$):**
+3. **GCI 2 ($I^*_{L}(d, u) \ge_{L^*} (0.90, 0.05)$):**
    - $\min(1, d^\nu + u^\mu) \ge 0.90 \implies u^\mu \ge 0.90 - d^\nu \ge 0.90 - 0.45 = 0.45$.
    - $\max(0, d^\mu + u^\nu - 1) \le 0.05 \implies u^\nu \le 1.05 - d^\mu \le 1.05 - 0.55 = 0.50$.
-   - Verify feasibility of $(u^\mu, u^\nu) = (0.45, 0.50)$: $0.45 + 0.50 = 0.95 \le 1$, and with $d = (0.55, 0.45)$ we have $I^*_{\L}((0.55, 0.45), (0.45, 0.50)) = (\min(1, 0.90), \max(0, 0.05)) = (0.90, 0.05) \ge_{L^*} (0.90, 0.05)$.
+   - Verify feasibility of $(u^\mu, u^\nu) = (0.45, 0.50)$: $0.45 + 0.50 = 0.95 \le 1$, and with $d = (0.55, 0.45)$ we have $I^*_{L}((0.55, 0.45), (0.45, 0.50)) = (\min(1, 0.90), \max(0, 0.05)) = (0.90, 0.05) \ge_{L^*} (0.90, 0.05)$.
 4. **MILP Optimum (Łukasiewicz):**
-   $$\text{glb}_{\L}\bigl(\mathcal{K}_{\text{ICU}}, \text{UrgentICUAdmission}(\text{patient\_alex})\bigr) = (0.45,\, 0.50) \quad (\pi = 0.05).$$
+   $$
+\text{glb}_{L}\bigl(\mathcal{K}_{\text{ICU}}, \text{UrgentICUAdmission}(\text{patient\_alex})\bigr) = (0.45,\, 0.50) \quad (\pi = 0.05).
+$$
 
 > **Clinical & Algorithmic Takeaway:** Under Zadeh semantics, Kleene-Dienes implication acts as a crisp threshold gate once $w^\nu < 0.85$, yielding $\text{glb}_Z = (0.90, 0.05)$. Under Łukasiewicz semantics, uncertainty and hesitation compound linearly along the two-step clinical inference chain, attenuating the guaranteed support to $\mu^* = 0.45$ and allowing non-membership up to $\nu^* = 0.50$.
 
@@ -400,7 +448,7 @@ From $\mathcal{T}_{\text{ICU}}$ at $v_a$:
 3. **Tableau Trace:** Modify $\mathcal{K}_{\text{ICU}}$ (Example 6.1) by adding the ABox assertion $\langle \text{UrgentICUAdmission}(\text{patient\_alex}) \preceq (0.80, 0.10) \rangle$. Show that the resulting knowledge base is **inconsistent** under Zadeh semantics by tracing the clash in $\mathcal{C}$, and check whether it remains consistent under Łukasiewicz semantics.
 4. **Blocking with Cyclic TBoxes:** Consider the cyclic IF-TBox $\mathcal{T} = \{\langle A \sqsubseteq \exists R.A,\; (0.80, 0.10) \rangle\}$ and ABox $\mathcal{A} = \{\langle A(a) \succeq (0.90, 0.05) \rangle\}$. Trace the $\mathcal{IF}$-$\mathcal{ALC}$ tableau expansion starting from $v_a$ until a generated node is blocked. How many nodes are in the final completion forest?
 5. **MILP Linearization:** Write out the complete MILP constraints (using binary variables $\delta \in \{0, 1\}$) for the Zadeh conjunction $z = T^*_{\min}(x, y)$ where $x = (x^\mu, x^\nu)$ and $y = (y^\mu, y^\nu)$, together with $z \ge_{L^*} (0.60, 0.20)$.
-6. **Łukasiewicz BIFB Calculation:** Recompute $\text{glb}_{\L}(\mathcal{K}_{\text{ICU}}, \text{UrgentICUAdmission}(\text{patient\_alex}))$ in Example 6.4 if the ABox assertion for `AcuteHypoxemia` is strengthened to $\langle \text{AcuteHypoxemia}(\text{patient\_alex}) \succeq (0.95, 0.02) \rangle$ and `ElevatedLactate` is strengthened to $\langle \text{ElevatedLactate}(\text{lactate\_reading}) \succeq (0.90, 0.05) \rangle$. Compare the result with $\text{glb}_Z$.
+6. **Łukasiewicz BIFB Calculation:** Recompute $\text{glb}_{L}(\mathcal{K}_{\text{ICU}}, \text{UrgentICUAdmission}(\text{patient\_alex}))$ in Example 6.4 if the ABox assertion for `AcuteHypoxemia` is strengthened to $\langle \text{AcuteHypoxemia}(\text{patient\_alex}) \succeq (0.95, 0.02) \rangle$ and `ElevatedLactate` is strengthened to $\langle \text{ElevatedLactate}(\text{lactate\_reading}) \succeq (0.90, 0.05) \rangle$. Compare the result with $\text{glb}_Z$.
 
 ---
 

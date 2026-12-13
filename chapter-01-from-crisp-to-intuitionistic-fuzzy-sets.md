@@ -84,12 +84,14 @@ Let $A$ be a fuzzy set in a universe of discourse $X$ with membership function $
 1. The *$\alpha$-cut* (or *$\alpha$-level set*) of $A$, denoted $A_\alpha$, is the crisp subset of $X$ defined by
    $$
    A_\alpha = \{ x \in X \mid \mu_A(x) \ge \alpha \}.
-   $$
+   
+$$
    The *strong $\alpha$-cut*, denoted $A_{\alpha+}$, is defined by $A_{\alpha+} = \{ x \in X \mid \mu_A(x) > \alpha \}$.
 2. The *support* of $A$, denoted $\operatorname{supp}(A)$, is the crisp subset of $X$ consisting of all elements with strictly positive membership:
    $$
    \operatorname{supp}(A) = A_{0+} = \{ x \in X \mid \mu_A(x) > 0 \}.
-   $$
+   
+$$
 
 **Proposition 1.1 (Nestedness of $\alpha$-Cuts).**  
 *Let $A$ be a fuzzy set in $X$. For any $\alpha_1, \alpha_2 \in [0, 1]$, if $\alpha_1 \le \alpha_2$, then $A_{\alpha_2} \subseteq A_{\alpha_1}$.*
@@ -177,7 +179,7 @@ For a fixed element $x \in X$ and an IFS $A$, the pair $(\mu_A(x), \nu_A(x))$ en
 
 Before formalizing this space, recall two standard order-theoretic notions:
 - A *partial order* on a set $P$ is a binary relation $\le$ on $P$ that is *reflexive* ($a \le a$), *antisymmetric* ($a \le b$ and $b \le a \implies a = b$), and *transitive* ($a \le b$ and $b \le c \implies a \le c$). The pair $(P, \le)$ is called a *partially ordered set* (*poset*).
-- A *complete lattice* is a poset $(P, \le)$ in which every subset $Y \subseteq P$ has both a greatest lower bound (*infimum* or *meet*, $\bigsqcap Y$) and a least upper bound (*supremum* or *join*, $\bigsqcup Y$) in $P$. In particular, a complete lattice has a *top element* $1_P = \bigsqcup P$ and a *bottom element* $0_P = \bigsqcap P$.
+- A *complete lattice* is a poset $(P, \le)$ in which every subset $Y \subseteq P$ has both a greatest lower bound (*infimum* or *meet*, $\sqcap Y$) and a least upper bound (*supremum* or *join*, $\bigsqcup Y$) in $P$. In particular, a complete lattice has a *top element* $1_P = \bigsqcup P$ and a *bottom element* $0_P = \sqcap P$.
 
 **Definition 1.7 (Intuitionistic Fuzzy Value Lattice $L^*$).**  
 The set of all *intuitionistic fuzzy values* (IFVs), denoted $L^*$, is defined by
@@ -210,15 +212,15 @@ Intuitively, $(\mu_1, \nu_1) \le_{L^*} (\mu_2, \nu_2)$ means that $(\mu_2, \nu_2
 *The structure $(L^*, \le_{L^*})$ is a complete lattice with top element $1_{L^*} = (1, 0)$ and bottom element $0_{L^*} = (0, 1)$. For any non-empty subset $Y = \{ (\mu_i, \nu_i) \mid i \in J \} \subseteq L^*$, its infimum and supremum are given by*
 
 $$
-\bigsqcap_{L^*} Y = \left( \inf_{i \in J} \mu_i, \; \sup_{i \in J} \nu_i \right) \quad \text{and} \quad \bigsqcup_{L^*} Y = \left( \sup_{i \in J} \mu_i, \; \inf_{i \in J} \nu_i \right).
+\sqcap_{L^*} Y = \left( \inf_{i \in J} \mu_i, \; \sup_{i \in J} \nu_i \right) \quad \text{and} \quad \bigsqcup_{L^*} Y = \left( \sup_{i \in J} \mu_i, \; \inf_{i \in J} \nu_i \right).
 $$
 
 *Proof.*  
 First, $\le_{L^*}$ is a partial order on $L^*$ because it is the componentwise product of the standard partial order $\le$ on $[0, 1]$ and its dual $\ge$ on $[0, 1]$; reflexivity, antisymmetry, and transitivity follow immediately from those of $\le$ on $\mathbb{R}$.
 
-Next, let $Y = \{ (\mu_i, \nu_i) \mid i \in J \} \subseteq L^*$ be non-empty. Since $\mu_i, \nu_i \in [0, 1]$ for all $i \in J$, both $\alpha = \inf_{i \in J} \mu_i$ and $\beta = \sup_{i \in J} \nu_i$ exist in $[0, 1]$. We must verify that $(\alpha, \beta) \in L^*$, i.e., $\alpha + \beta \le 1$. For every $i \in J$, we have $\alpha \le \mu_i \le 1 - \nu_i$, so $\nu_i \le 1 - \alpha$. Taking the supremum over $i \in J$ gives $\beta = \sup_{i \in J} \nu_i \le 1 - \alpha$, hence $\alpha + \beta \le 1$ and $(\alpha, \beta) \in L^*$. By construction, $(\alpha, \beta) \le_{L^*} (\mu_i, \nu_i)$ for all $i \in J$, and if any $(\mu', \nu') \in L^*$ satisfies $(\mu', \nu') \le_{L^*} (\mu_i, \nu_i)$ for all $i \in J$, then $\mu' \le \inf_{i \in J} \mu_i = \alpha$ and $\nu' \ge \sup_{i \in J} \nu_i = \beta$, so $(\mu', \nu') \le_{L^*} (\alpha, \beta)$. Thus $(\alpha, \beta) = \bigsqcap_{L^*} Y$.
+Next, let $Y = \{ (\mu_i, \nu_i) \mid i \in J \} \subseteq L^*$ be non-empty. Since $\mu_i, \nu_i \in [0, 1]$ for all $i \in J$, both $\alpha = \inf_{i \in J} \mu_i$ and $\beta = \sup_{i \in J} \nu_i$ exist in $[0, 1]$. We must verify that $(\alpha, \beta) \in L^*$, i.e., $\alpha + \beta \le 1$. For every $i \in J$, we have $\alpha \le \mu_i \le 1 - \nu_i$, so $\nu_i \le 1 - \alpha$. Taking the supremum over $i \in J$ gives $\beta = \sup_{i \in J} \nu_i \le 1 - \alpha$, hence $\alpha + \beta \le 1$ and $(\alpha, \beta) \in L^*$. By construction, $(\alpha, \beta) \le_{L^*} (\mu_i, \nu_i)$ for all $i \in J$, and if any $(\mu', \nu') \in L^*$ satisfies $(\mu', \nu') \le_{L^*} (\mu_i, \nu_i)$ for all $i \in J$, then $\mu' \le \inf_{i \in J} \mu_i = \alpha$ and $\nu' \ge \sup_{i \in J} \nu_i = \beta$, so $(\mu', \nu') \le_{L^*} (\alpha, \beta)$. Thus $(\alpha, \beta) = \sqcap_{L^*} Y$.
 
-A dual argument shows that $(\gamma, \delta) = (\sup_{i \in J} \mu_i, \inf_{i \in J} \nu_i)$ satisfies $\delta \le \nu_i \le 1 - \mu_i$ for all $i \in J$, whence $\mu_i \le 1 - \delta$ and $\gamma \le 1 - \delta$, so $(\gamma, \delta) \in L^*$ and $(\gamma, \delta) = \bigsqcup_{L^*} Y$. Finally, for the empty subset $\emptyset \subseteq L^*$, $\bigsqcap_{L^*} \emptyset = (1, 0) = 1_{L^*}$ and $\bigsqcup_{L^*} \emptyset = (0, 1) = 0_{L^*}$, as every $(\mu, \nu) \in L^*$ satisfies $(0, 1) \le_{L^*} (\mu, \nu) \le_{L^*} (1, 0)$. Hence $(L^*, \le_{L^*})$ is a complete lattice. $\blacksquare$
+A dual argument shows that $(\gamma, \delta) = (\sup_{i \in J} \mu_i, \inf_{i \in J} \nu_i)$ satisfies $\delta \le \nu_i \le 1 - \mu_i$ for all $i \in J$, whence $\mu_i \le 1 - \delta$ and $\gamma \le 1 - \delta$, so $(\gamma, \delta) \in L^*$ and $(\gamma, \delta) = \bigsqcup_{L^*} Y$. Finally, for the empty subset $\emptyset \subseteq L^*$, $\sqcap_{L^*} \emptyset = (1, 0) = 1_{L^*}$ and $\bigsqcup_{L^*} \emptyset = (0, 1) = 0_{L^*}$, as every $(\mu, \nu) \in L^*$ satisfies $(0, 1) \le_{L^*} (\mu, \nu) \le_{L^*} (1, 0)$. Hence $(L^*, \le_{L^*})$ is a complete lattice. $\blacksquare$
 
 ```mermaid
 flowchart TB
@@ -243,11 +245,13 @@ Let $x = (\mu, \nu) \in L^*$ be an intuitionistic fuzzy value.
 1. The *score function* $S : L^* \to [-1, 1]$ is defined by
    $$
    S(\mu, \nu) = \mu - \nu.
-   $$
+   
+$$
 2. The *accuracy function* $H : L^* \to [0, 1]$ is defined by
    $$
    H(\mu, \nu) = \mu + \nu = 1 - \pi,
-   $$
+   
+$$
    where $\pi = 1 - \mu - \nu$ is the hesitation margin of $(\mu, \nu)$.
 
 **Proposition 1.2 (Total Preorder Induced by Score and Accuracy).**  
@@ -301,15 +305,18 @@ Three standard IF $t$-norms for $a = (\mu_1, \nu_1)$ and $b = (\mu_2, \nu_2)$ in
 - **Zadeh (Min–Max) IF $t$-norm:**
   $$
   T^*_{\min}((\mu_1, \nu_1), (\mu_2, \nu_2)) = (\min(\mu_1, \mu_2), \, \max(\nu_1, \nu_2)).
-  $$
+  
+$$
 - **Łukasiewicz IF $t$-norm:**
   $$
   T^*_L((\mu_1, \nu_1), (\mu_2, \nu_2)) = (\max(0, \mu_1 + \mu_2 - 1), \, \min(1, \nu_1 + \nu_2)).
-  $$
+  
+$$
 - **Product (Algebraic) IF $t$-norm:**
   $$
   T^*_P((\mu_1, \nu_1), (\mu_2, \nu_2)) = (\mu_1 \mu_2, \, \nu_1 + \nu_2 - \nu_1 \nu_2).
-  $$
+  
+$$
 
 **Definition 1.11 (Intuitionistic Fuzzy $t$-Conorm $S^*$).**  
 An *intuitionistic fuzzy $t$-conorm* (IF $t$-conorm) is a binary operation $S^* : L^* \times L^* \to L^*$ satisfying, for all $a, b, c \in L^*$:
@@ -322,15 +329,18 @@ The three standard IF $t$-conorms corresponding to Definition 1.10 are:
 - **Zadeh (Max–Min) IF $t$-conorm:**
   $$
   S^*_{\max}((\mu_1, \nu_1), (\mu_2, \nu_2)) = (\max(\mu_1, \mu_2), \, \min(\nu_1, \nu_2)).
-  $$
+  
+$$
 - **Łukasiewicz IF $t$-conorm:**
   $$
   S^*_L((\mu_1, \nu_1), (\mu_2, \nu_2)) = (\min(1, \mu_1 + \mu_2), \, \max(0, \nu_1 + \nu_2 - 1)).
-  $$
+  
+$$
 - **Product (Probabilistic Sum) IF $t$-conorm:**
   $$
   S^*_P((\mu_1, \nu_1), (\mu_2, \nu_2)) = (\mu_1 + \mu_2 - \mu_1 \mu_2, \, \nu_1 \nu_2).
-  $$
+  
+$$
 
 Let us verify that each of $T^*_L$, $T^*_P$, $S^*_L$, $S^*_P$ indeed maps $L^* \times L^*$ into $L^*$, and that they satisfy De Morgan duality.
 
@@ -360,11 +370,13 @@ Three prominent IF implications for $a = (\mu_1, \nu_1)$ and $b = (\mu_2, \nu_2)
 - **Kleene–Dienes (Zadeh) IF Implication** (induced by $S^*_{\max}(N^*_s(a), b)$):
   $$
   I^*_{KD}((\mu_1, \nu_1), (\mu_2, \nu_2)) = (\max(\nu_1, \mu_2), \, \min(\mu_1, \nu_2)).
-  $$
+  
+$$
 - **Łukasiewicz IF Implication** (the residuum $\bigsqcup_{L^*} \{ z \in L^* \mid T^*_L(a, z) \le_{L^*} b \}$):
   $$
   I^*_L((\mu_1, \nu_1), (\mu_2, \nu_2)) = \big(\min(1, \, 1 - \mu_1 + \mu_2, \, 1 - \nu_2 + \nu_1), \; \max(0, \, \nu_2 - \nu_1)\big).
-  $$
+  
+$$
 - **Gödel IF Implication** (the residuum $\bigsqcup_{L^*} \{ z \in L^* \mid T^*_{\min}(a, z) \le_{L^*} b \}$):
   $$
   I^*_G((\mu_1, \nu_1), (\mu_2, \nu_2)) = \begin{cases}
@@ -373,7 +385,8 @@ Three prominent IF implications for $a = (\mu_1, \nu_1)$ and $b = (\mu_2, \nu_2)
   (\mu_2, \, 0), & \text{if } \mu_1 > \mu_2 \text{ and } \nu_1 \ge \nu_2, \\
   (\mu_2, \, \nu_2), & \text{if } \mu_1 > \mu_2 \text{ and } \nu_1 < \nu_2.
   \end{cases}
-  $$
+  
+$$
 
 Notice a key behavioral difference: for $I^*_L$ and $I^*_G$, whenever $a \le_{L^*} b$ (in particular, when $a = b$), we obtain $I^*(a, b) = (1, 0) = 1_{L^*}$, even in the presence of hesitation ($\pi > 0$). By contrast, $I^*_{KD}(a, a) = (\max(\nu_1, \mu_1), \min(\mu_1, \nu_1))$ does not equal $1_{L^*}$ unless $a \in \{0_{L^*}, 1_{L^*}\}$.
 

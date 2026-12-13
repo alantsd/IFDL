@@ -23,9 +23,9 @@ This appendix serves as a self-contained reference for all mathematical symbols,
 | $S(\mu, \nu)$ | Score function on $L^*$ | $S(\mu, \nu) = \mu - \nu \in [-1, 1]$ | Ch. 1, Def. 1.8 |
 | $H(\mu, \nu)$ | Accuracy function on $L^*$ | $H(\mu, \nu) = \mu + \nu \in [0, 1]$ | Ch. 1, Def. 1.8 |
 | $N^*, N^*_s$ | IF negation and standard involutive IF negation | $N^*_s(\mu, \nu) = (\nu, \mu)$ | Ch. 1, Def. 1.9 |
-| $T^*$ | IF $t$-norm (conjunction on $L^*$) | Commutative, associative, monotone, identity $1_{L^*}$ ($T^*_Z \equiv T^*_{\min}$, $T^*_{\L} \equiv T^*_L$, $T^*_P \equiv T^*_{\text{prod}}$) | Ch. 1, Def. 1.10 |
-| $S^*$ | IF $t$-conorm (disjunction on $L^*$) | Commutative, associative, monotone, identity $0_{L^*}$ ($S^*_Z \equiv S^*_{\max}$, $S^*_{\L} \equiv S^*_L$, $S^*_P$) | Ch. 1, Def. 1.11 |
-| $I^*$ | IF implication ($I^*_{KD}, I^*_{\L} \equiv I^*_L, I^*_G, I^*_P$) | Antitonic in 1st arg, monotonic in 2nd arg, boundary conditions | Ch. 1, Def. 1.12 |
+| $T^*$ | IF $t$-norm (conjunction on $L^*$) | Commutative, associative, monotone, identity $1_{L^*}$ ($T^*_Z \equiv T^*_{\min}$, $T^*_{L} \equiv T^*_L$, $T^*_P \equiv T^*_{\text{prod}}$) | Ch. 1, Def. 1.10 |
+| $S^*$ | IF $t$-conorm (disjunction on $L^*$) | Commutative, associative, monotone, identity $0_{L^*}$ ($S^*_Z \equiv S^*_{\max}$, $S^*_{L} \equiv S^*_L$, $S^*_P$) | Ch. 1, Def. 1.11 |
+| $I^*$ | IF implication ($I^*_{KD}, I^*_{L} \equiv I^*_L, I^*_G, I^*_P$) | Antitonic in 1st arg, monotonic in 2nd arg, boundary conditions | Ch. 1, Def. 1.12 |
 
 ---
 
@@ -56,7 +56,7 @@ This appendix serves as a self-contained reference for all mathematical symbols,
 | $\mathcal{IF}$-$\mathcal{SROIQ}(\mathbf{D})$ | Full expressive IFDL with concrete domains ($\mathbf{D}$) | Adds role chains ($\mathcal{R}$), nominals ($\mathcal{O}$), $\exists R.\text{Self}$, qualified number restrictions ($\mathcal{Q}$), and IF-datatypes | Ch. 5, Sec. 5.3–5.4 |
 | $m_{\text{very}}, m_{\text{somewhat}}$ | IF linguistic modifiers (hedges) | $m_{\text{very}}(\mu,\nu) = (\mu^2, 1-(1-\nu)^2)$; $m_{\text{somewhat}}(\mu,\nu) = (\sqrt{\mu}, 1-\sqrt{1-\nu})$ | Ch. 5, Def. 5.7 |
 | $\text{glb}(\mathcal{K}, C(a))$ | Greatest Lower Bound (BIFB) in $L^*$ | $\bigsqcup_{\le_{L^*}} \{(\mu,\nu) \in L^* \mid \mathcal{K} \models \langle C(a) \succeq (\mu,\nu) \rangle\}$ | Ch. 6, Def. 6.2 |
-| $\text{lub}(\mathcal{K}, C(a))$ | Least Upper Bound (BIFB) in $L^*$ | $\bigsqcap_{\le_{L^*}} \{(\mu,\nu) \in L^* \mid \mathcal{K} \models \langle C(a) \preceq (\mu,\nu) \rangle\}$ | Ch. 6, Def. 6.2 |
+| $\text{lub}(\mathcal{K}, C(a))$ | Least Upper Bound (BIFB) in $L^*$ | $\sqcap_{\le_{L^*}} \{(\mu,\nu) \in L^* \mid \mathcal{K} \models \langle C(a) \preceq (\mu,\nu) \rangle\}$ | Ch. 6, Def. 6.2 |
 | $\text{nnf}(C)$, $\text{NNF}$ | Negation Normal Form | Negation $\neg$ pushed inward to appear only before $A \in N_C$ | Ch. 6, Def. 6.3 |
 | $\mathcal{F} = (V, E, \mathcal{L}, \mathcal{C})$ | IF-completion forest | Nodes $V$, edges $E$, concept/role labels $\mathcal{L}$, constraint system $\mathcal{C}$ | Ch. 6, Def. 6.4 |
 | $\mathcal{C}$ | Symbolic constraint system / MILP | Linear/MILP constraints over $(x^\mu, x^\nu) \in L^*$ and binary $\delta \in \{0, 1\}$ | Ch. 6, Def. 6.4 & Sec. 6.6 |
@@ -84,9 +84,13 @@ This appendix serves as a self-contained reference for all mathematical symbols,
 
 **Exercise 1.1 (Crisp vs. Fuzzy vs. IFS Modeling)**
 1. **Crisp set:**
-   $$\chi_{\text{Unhealthy}}(x) = \begin{cases} 1, & \text{if } c(x) \ge 35.0, \\ 0, & \text{if } c(x) < 35.0. \end{cases}$$
+   $$
+\chi_{\text{Unhealthy}}(x) = \begin{cases} 1, & \text{if } c(x) \ge 35.0, \\ 0, & \text{if } c(x) < 35.0. \end{cases}
+$$
 2. **Piecewise-linear fuzzy membership:**
-   $$\mu_{\text{Unhealthy}}(x) = \begin{cases} 0, & \text{if } c(x) \le 12.0, \\ \dfrac{c(x) - 12.0}{55.0 - 12.0} = \dfrac{c(x) - 12.0}{43.0}, & \text{if } 12.0 < c(x) < 55.0, \\ 1, & \text{if } c(x) \ge 55.0. \end{cases}$$
+   $$
+\mu_{\text{Unhealthy}}(x) = \begin{cases} 0, & \text{if } c(x) \le 12.0, \\ \dfrac{c(x) - 12.0}{55.0 - 12.0} = \dfrac{c(x) - 12.0}{43.0}, & \text{if } 12.0 < c(x) < 55.0, \\ 1, & \text{if } c(x) \ge 55.0. \end{cases}
+$$
    For the $0.5$-cut, solve $\frac{c(x) - 12.0}{43.0} \ge 0.5 \implies c(x) \ge 12.0 + 21.5 = 33.5\;\mu\text{g/m}^3$. Thus $\text{Unhealthy}_{0.5} = \{x \in X \mid c(x) \ge 33.5\}$.
 3. **IFS representation of an uncalibrated sensor:** At $c(x) = 40.0$, the raw fuzzy membership is $\frac{40 - 12}{43} \approx 0.651$. Because the sensor has not been calibrated in six months, its reliability is degraded, so we assign a large hesitation margin $\pi$—for example, $(\mu, \nu) = (0.40, 0.15)$ with $\pi = 0.45$—retaining modest positive evidence while explicitly recording epistemic uncertainty.
 
@@ -128,7 +132,9 @@ For $a = (0.40, 0.20)$ and $b = (0.80, 0.10)$:
 3. **Product & Gödel:** $T^*_P(a, b) = (0.32, 0.20 + 0.10 - 0.02) = (0.32, 0.28)$; $S^*_P(a, b) = (0.40 + 0.80 - 0.32, 0.02) = (0.88, 0.02)$; since $0.40 \le 0.80$ and $0.20 \ge 0.10$, $I^*_G(a, b) = (1, 0)$.
 
 **Exercise 1.6 (Hesitation Margin Under Standard Operations)**
-$$\pi_{T^*_P(a, b)} = 1 - \mu_1\mu_2 - (\nu_1 + \nu_2 - \nu_1\nu_2) = (1 - \nu_1)(1 - \nu_2) - \mu_1\mu_2.$$
+$$
+\pi_{T^*_P(a, b)} = 1 - \mu_1\mu_2 - (\nu_1 + \nu_2 - \nu_1\nu_2) = (1 - \nu_1)(1 - \nu_2) - \mu_1\mu_2.
+$$
 If $\pi_1 = \pi_2 = 0$, then $1 - \nu_1 = \mu_1$ and $1 - \nu_2 = \mu_2$, so $\pi_{T^*_P(a, b)} = \mu_1\mu_2 - \mu_1\mu_2 = 0$.
 
 ---
@@ -198,7 +204,7 @@ Under Łukasiewicz semantics, $A^{\mathcal{I}}(x_0) \ge 0.7$ and $B^{\mathcal{I}
 **Exercise 4.1 (Concept Evaluation under Multiple Logics)**
 At $p_2$, only $y = f_1$ has non-trivial `hasLabFinding`: $(0.15, 0.70)$ with `GGO`$(f_1) = (0.60, 0.15)$.
 - **Zadeh:** $\exists \mapsto T^*_Z((0.15, 0.70), (0.60, 0.15)) = (0.15, 0.70)$ ($\pi = 0.15$); $\forall \mapsto I^*_{KD}((0.15, 0.70), (0.60, 0.15)) = (0.70, 0.15)$ ($\pi = 0.15$).
-- **Łukasiewicz:** $\exists \mapsto T^*_{\L}((0.15, 0.70), (0.60, 0.15)) = (0.00, 0.85)$ ($\pi = 0.15$); $\forall \mapsto I^*_{\L}((0.15, 0.70), (0.60, 0.15)) = (1.00, 0.00)$ ($\pi = 0.00$).
+- **Łukasiewicz:** $\exists \mapsto T^*_{L}((0.15, 0.70), (0.60, 0.15)) = (0.00, 0.85)$ ($\pi = 0.15$); $\forall \mapsto I^*_{L}((0.15, 0.70), (0.60, 0.15)) = (1.00, 0.00)$ ($\pi = 0.00$).
 
 **Exercise 4.2 (Duality Verification)**
 From Worked Example 4.2, $(\exists \text{hasSymptom}.\text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1) = (0.85, 0.05)$, so $(\neg \exists \text{hasSymptom}.\text{HighFever})^{\mathcal{I}_{\text{clin}}}(p_1) = N^*_s(0.85, 0.05) = (0.05, 0.85)$. For $\forall \text{hasSymptom}.\neg\text{HighFever}$:
@@ -210,7 +216,7 @@ The lattice meet is $(0.05, 0.85)$, matching Theorem 4.1(4).
 **Exercise 4.3 (IF-GCI Satisfaction)**
 At $p_1$, $\text{VP}(p_1) = (0.75, 0.10)$ and $\text{BP}(p_1) = (0.20, 0.60)$.
 - **(a) Zadeh:** $T^*_Z = (0.20, 0.60)$, and $I^*_{KD}((0.20, 0.60), (0, 1)) = (0.60, 0.20) \not\ge_{L^*} (0.70, 0.20)$ (since $0.60 < 0.70$). **Not satisfied.**
-- **(b) Łukasiewicz:** $T^*_{\L} = (0.00, 0.70)$, and $I^*_{\L}((0.00, 0.70), (0, 1)) = (0.70, 0.30) \not\ge_{L^*} (0.70, 0.20)$ (since $0.30 > 0.20$). **Not satisfied.**
+- **(b) Łukasiewicz:** $T^*_{L} = (0.00, 0.70)$, and $I^*_{L}((0.00, 0.70), (0, 1)) = (0.70, 0.30) \not\ge_{L^*} (0.70, 0.20)$ (since $0.30 > 0.20$). **Not satisfied.**
 
 **Exercise 4.4 (Hesitation Monotonicity)**
 Here $\mu_A + \nu_A = 0.70$ and $\mu_B + \nu_B = 0.60$. Under $T^*_Z$, $\pi_{A \sqcap B} = 1 - (\min(\mu_A, \mu_B) + \max(\nu_A, \nu_B))$.
@@ -237,19 +243,25 @@ Taking the meet $\sqcap^{L^*}$ gives $(0.32, 0.45) = N^*((0.45, 0.32)) = N^*((\g
 
 **Exercise 5.3 (IF-Datatype Design)**
 Define over $[300, 850]$:
-$$\mu(v) = \begin{cases} 1, & v \le 550, \\ \frac{660 - v}{110}, & 550 < v < 660, \\ 0, & v \ge 660, \end{cases} \qquad \nu(v) = \begin{cases} 0, & v \le 580, \\ \frac{v - 580}{120}, & 580 < v < 700, \\ 1, & v \ge 700. \end{cases}$$
+$$
+\mu(v) = \begin{cases} 1, & v \le 550, \\ \frac{660 - v}{110}, & 550 < v < 660, \\ 0, & v \ge 660, \end{cases} \qquad \nu(v) = \begin{cases} 0, & v \le 580, \\ \frac{v - 580}{120}, & 580 < v < 700, \\ 1, & v \ge 700. \end{cases}
+$$
 At $v = 620$: $\mu(620) = \frac{40}{110} \approx 0.364$, $\nu(620) = \frac{40}{120} \approx 0.333$, and $\mu + \nu \approx 0.697 \le 1$ ($\pi \approx 0.303$).
 
 **Exercise 5.4 (Properties of IF Linguistic Modifiers)**
 For $(\mu, \nu) \in L^*$, $\mu \in [0, 1] \implies \mu^2 \le \mu \le \sqrt{\mu}$, and $1 - \nu \in [0, 1] \implies (1 - \nu)^2 \le 1 - \nu \le \sqrt{1 - \nu} \implies 1 - (1 - \nu)^2 \ge \nu \ge 1 - \sqrt{1 - \nu}$. Hence $m_{\text{very}}(\mu, \nu) \le_{L^*} (\mu, \nu) \le_{L^*} m_{\text{somewhat}}(\mu, \nu)$. Moreover,
-$$m_{\text{very}}(m_{\text{somewhat}}(\mu, \nu)) = \left((\sqrt{\mu})^2,\; 1 - \bigl(1 - (1 - \sqrt{1-\nu})\bigr)^2\right) = (\mu, \nu)$$
+$$
+m_{\text{very}}(m_{\text{somewhat}}(\mu, \nu)) = \left((\sqrt{\mu})^2,\; 1 - \bigl(1 - (1 - \sqrt{1-\nu})\bigr)^2\right) = (\mu, \nu)
+$$
 holds in general.
 
 **Exercise 5.5 (Modeling with $\mathcal{IF}$-$\mathcal{SROIQ}(\mathbf{D})$)**
-$$\Bigl\langle \text{ShellCompany} \sqcap \bigl(\exists \text{controlledBy}.m_{\text{very}}(\text{HighRiskApplicant}) \sqcup (\ge 3\,\text{transfersTo}.\text{HighRiskEntity}) \sqcup \exists \text{hasTransaction}.(\text{LargeWireAmount} \sqcap \exists \text{transfersTo}.\{\text{WatchlistEntity\_X}\})\bigr) \sqsubseteq \text{SuspiciousEntity},\; (0.85, 0.05) \Bigr\rangle.$$
+$$
+\Bigl\langle \text{ShellCompany} \sqcap \bigl(\exists \text{controlledBy}.m_{\text{very}}(\text{HighRiskApplicant}) \sqcup (\ge 3\,\text{transfersTo}.\text{HighRiskEntity}) \sqcup \exists \text{hasTransaction}.(\text{LargeWireAmount} \sqcap \exists \text{transfersTo}.\{\text{WatchlistEntity\_X}\})\bigr) \sqsubseteq \text{SuspiciousEntity},\; (0.85, 0.05) \Bigr\rangle.
+$$
 
 **Exercise 5.6 (Inverse and Asymmetric Roles)**
-Under $T^*_{\min}$, $\text{Asy}(R)$ requires $(\min(\mu_1, \mu_2), \max(\nu_1, \nu_2)) = (0, 1)$ for $R^{\mathcal{I}}(x, y) = (\mu_1, \nu_1)$ and $(R^-)^{\mathcal{I}}(x, y) = R^{\mathcal{I}}(y, x) = (\mu_2, \nu_2)$, forcing one of the two pairs to be $(0, 1)$. Under $T^*_{\L}$, $\max(0, \mu_1 + \mu_2 - 1) = 0$ and $\min(1, \nu_1 + \nu_2) = 1$ allows both $R^{\mathcal{I}}(x, y) = (0.4, 0.5)$ and $(R^-)^{\mathcal{I}}(x, y) = (0.4, 0.5)$, neither of which is $(0, 1)$.
+Under $T^*_{\min}$, $\text{Asy}(R)$ requires $(\min(\mu_1, \mu_2), \max(\nu_1, \nu_2)) = (0, 1)$ for $R^{\mathcal{I}}(x, y) = (\mu_1, \nu_1)$ and $(R^-)^{\mathcal{I}}(x, y) = R^{\mathcal{I}}(y, x) = (\mu_2, \nu_2)$, forcing one of the two pairs to be $(0, 1)$. Under $T^*_{L}$, $\max(0, \mu_1 + \mu_2 - 1) = 0$ and $\min(1, \nu_1 + \nu_2) = 1$ allows both $R^{\mathcal{I}}(x, y) = (0.4, 0.5)$ and $(R^-)^{\mathcal{I}}(x, y) = (0.4, 0.5)$, neither of which is $(0, 1)$.
 
 ---
 
@@ -265,7 +277,7 @@ Since $\mathcal{K}$ is consistent, it has at least one model $\mathcal{I}_0 \mod
 **Exercise 6.3 (Tableau Trace)**
 Adding $\langle \text{UrgentICUAdmission}(\text{patient\_alex}) \preceq (0.80, 0.10) \rangle$ introduces $u^\mu \le 0.80$ and $u^\nu \ge 0.10$.
 - **Zadeh:** From Example 6.4, the completion forest forces $u^\mu \ge 0.90$ and $u^\nu \le 0.05$, causing a bound-contradiction clash ($0.90 \le u^\mu \le 0.80$ and $0.10 \le u^\nu \le 0.05$). **Inconsistent.**
-- **Łukasiewicz:** From Example 6.4, $\text{glb}_{\L} = (0.45, 0.50)$, and $(0.45, 0.50) \le_{L^*} (0.80, 0.10)$ ($0.45 \le 0.80$ and $0.50 \ge 0.10$), so setting $u = (0.45, 0.50)$ is feasible. **Consistent.**
+- **Łukasiewicz:** From Example 6.4, $\text{glb}_{L} = (0.45, 0.50)$, and $(0.45, 0.50) \le_{L^*} (0.80, 0.10)$ ($0.45 \le 0.80$ and $0.50 \ge 0.10$), so setting $u = (0.45, 0.50)$ is feasible. **Consistent.**
 
 **Exercise 6.4 (Blocking with Cyclic TBoxes)**
 - $v_a$ is initialized with $\mathcal{L}(v_a) = \{A\}$, then receives $G = \neg A \sqcup \exists R.A$, $\neg A$, and $\exists R.A$.
@@ -281,11 +293,11 @@ With binary variables $\delta_1, \delta_2 \in \{0, 1\}$ and lattice bounds $0 \l
 
 **Exercise 6.6 (Łukasiewicz BIFB Calculation)**
 With $a^\mu \ge 0.95, a^\nu \le 0.02$, $e^\mu \ge 0.90, e^\nu \le 0.05$, and $r^\mu \ge 0.90, r^\nu \le 0.05$:
-1. $T^*_{\L}(r, e) \ge_{L^*} (\max(0, 0.90 + 0.90 - 1), \min(1, 0.05 + 0.05)) = (0.80, 0.10)$.
-2. $w = T^*_{\L}(a, T^*_{\L}(r, e)) \ge_{L^*} (\max(0, 0.95 + 0.80 - 1), \min(1, 0.02 + 0.10)) = (0.75, 0.12)$.
+1. $T^*_{L}(r, e) \ge_{L^*} (\max(0, 0.90 + 0.90 - 1), \min(1, 0.05 + 0.05)) = (0.80, 0.10)$.
+2. $w = T^*_{L}(a, T^*_{L}(r, e)) \ge_{L^*} (\max(0, 0.95 + 0.80 - 1), \min(1, 0.02 + 0.10)) = (0.75, 0.12)$.
 3. GCI 1: $d^\mu \ge 0.85 - 0.12 = 0.73$, and $d^\mu + d^\nu \le 1 \implies d^\nu \le 0.27$ (tighter than $1.05 - 0.75 = 0.30$).
 4. GCI 2: $u^\mu \ge 0.90 - 0.27 = 0.63$, and $u^\nu \le 1.05 - 0.73 = 0.32$ ($0.63 + 0.32 = 0.95 \le 1$).
-Thus $\text{glb}_{\L}(\mathcal{K}_{\text{ICU}}, \text{UrgentICUAdmission}(\text{patient\_alex})) = (0.63, 0.32)$ ($\pi = 0.05$), still attenuated relative to $\text{glb}_Z = (0.90, 0.05)$.
+Thus $\text{glb}_{L}(\mathcal{K}_{\text{ICU}}, \text{UrgentICUAdmission}(\text{patient\_alex})) = (0.63, 0.32)$ ($\pi = 0.05$), still attenuated relative to $\text{glb}_Z = (0.90, 0.05)$.
 
 ---
 
@@ -296,7 +308,9 @@ Without cycles, concept unfolding terminates at depth bounded by the size of the
 
 **Exercise 7.2 (TBox Absorption)**
 1. Absorbed into `Sepsis` under Zadeh semantics:
-   $$\langle \text{Sepsis} \sqsubseteq \neg \text{Hypotension} \sqcup \forall \text{hasLab}.\neg\text{HighLactate} \sqcup \text{SepticShock},\; (0.90, 0.02) \rangle.$$
+   $$
+\langle \text{Sepsis} \sqsubseteq \neg \text{Hypotension} \sqcup \forall \text{hasLab}.\neg\text{HighLactate} \sqcup \text{SepticShock},\; (0.90, 0.02) \rangle.
+$$
 2. By Proposition 7.1, the absorbed axiom has the exact same models as the original GCI. When `Sepsis` is not asserted at a node $x$, `Sepsis` can take $(0, 1)$, under which $I^*_{KD}((0, 1), \text{RHS}) = (1, 0) \ge_{L^*} (0.90, 0.02)$ holds vacuously—so lazy unfolding is sound.
 
 **Exercise 7.3 (Backjumping with IIS)**

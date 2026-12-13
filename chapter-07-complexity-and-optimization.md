@@ -28,7 +28,9 @@ Let $\Sigma_{\text{in}}$ be a finite input alphabet and let $L \subseteq \Sigma_
 6. **$\text{N2ExpTime}$ (Nondeterministic Doubly Exponential Time):** The class of decision problems solvable by a nondeterministic Turing machine in time $O(2^{2^{n^k}})$ for some constant $k \ge 1$.
 
 These classes form the standard inclusion hierarchy:
-$$\text{PTime} \subseteq \text{NP} \subseteq \text{PSpace} \subseteq \text{ExpTime} \subseteq \text{NExpTime} \subseteq \text{N2ExpTime}.$$
+$$
+\text{PTime} \subseteq \text{NP} \subseteq \text{PSpace} \subseteq \text{ExpTime} \subseteq \text{NExpTime} \subseteq \text{N2ExpTime}.
+$$
 A decision problem $L$ is **$\mathcal{C}$-hard** for a complexity class $\mathcal{C}$ if every problem $L' \in \mathcal{C}$ is polynomial-time many-one reducible to $L$ ($L' \le_p L$), and **$\mathcal{C}$-complete** if $L \in \mathcal{C}$ and $L$ is $\mathcal{C}$-hard.
 
 With these classes defined, we can state the exact worst-case complexity of reasoning in $\mathcal{IF}$-$\mathcal{ALC}$ and its expressive extensions.
@@ -51,7 +53,9 @@ Under Zadeh or Łukasiewicz intuitionistic fuzzy semantics (with rational degree
 ### Worked Example 7.1: Why Naive $\mathcal{IF}$-$\mathcal{ALC}$ Reasoning Blows Up on a Biomedical Ontology
 
 Consider a large-scale biomedical ontology $\mathcal{K}_{\text{bio}}$ modeled after SNOMED CT, containing **$100{,}000$ clinical concepts** and **$10{,}000$ general IF-GCIs** of the form:
-$$\langle \text{ClinicalCondition}_i \sqcap \text{RiskFactor}_i \sqsubseteq \text{Complication}_i,\; (\mu_i, \nu_i) \rangle, \quad i = 1, \dots, 10{,}000.$$
+$$
+\langle \text{ClinicalCondition}_i \sqcap \text{RiskFactor}_i \sqsubseteq \text{Complication}_i,\; (\mu_i, \nu_i) \rangle, \quad i = 1, \dots, 10{,}000.
+$$
 In a naive $\mathcal{IF}$-$\mathcal{ALC}$ tableau reasoner (Chapter 6), every general IF-GCI $\langle C \sqsubseteq D, (\mu, \nu) \rangle$ is internalized as a disjunction $\neg C \sqcup D$ (or an IF-implication constraint) that must be applied to **every single individual node** $x$ in the completion graph.
 
 Suppose we check the consistency of a single patient `patient_42` who has a simple wrist fracture. Even though none of the $10{,}000$ cardiovascular, pulmonary, or infectious-disease axioms apply to `patient_42`, the naive $\sqcup$-rule branches on $\neg(\text{ClinicalCondition}_i \sqcap \text{RiskFactor}_i) \sqcup \text{Complication}_i$ for all $i = 1, \dots, 10{,}000$. This creates up to $2^{10{,}000}$ tableau branches—before the MILP solver even evaluates a single numerical constraint!
@@ -95,7 +99,9 @@ The primary cause of the $2^{10{,}000}$ blowup in Worked Example 7.1 is eager ap
 **Definition 7.2 (TBox Absorption and Lazy Unfolding).**
 Let $\mathcal{T}$ be an $\mathcal{IF}$-$\mathcal{ALC}$ TBox. Partition $\mathcal{T}$ into an **unfoldable part** $\mathcal{T}_u$ consisting of axioms of the form $\langle A \sqsubseteq C, (\mu, \nu) \rangle$ or $\langle A \equiv C, (\mu, \nu) \rangle$ (with $A \in N_C$), and a **general part** $\mathcal{T}_g = \mathcal{T} \setminus \mathcal{T}_u$.
 1. **TBox Absorption:** A general IF-GCI $\langle A \sqcap C \sqsubseteq D, (\mu, \nu) \rangle \in \mathcal{T}_g$, where $A \in N_C$, is **absorbed** into $\mathcal{T}_u$ by replacing it with the unfoldable IF-axiom:
-   $$\langle A \sqsubseteq \neg C \sqcup D,\; (\mu, \nu) \rangle$$
+   $$
+\langle A \sqsubseteq \neg C \sqcup D,\; (\mu, \nu) \rangle
+$$
    (under Zadeh/Kleene-Dienes IF-semantics) or $\langle A \sqsubseteq C \Rightarrow_L D, (\mu, \nu) \rangle$ (under Łukasiewicz residuated IF-semantics). More generally, if a conjunction $A \sqcap C_1 \sqcap \dots \sqcap C_k \sqsubseteq D$ contains at least one atomic concept $A \in N_C$, it is absorbed into $A$.
 2. **Lazy Unfolding:** During IF-tableau expansion, an axiom $\langle A \sqsubseteq C, (\mu, \nu) \rangle \in \mathcal{T}_u$ is **not** applied eagerly to every node $x$. Instead, it is unfolded **lazily** at node $x$ *only if* the BIFB constraint set at $x$ contains a positive assertion involving $A$ (specifically, $\langle A(x) \succeq (\alpha, \beta) \rangle$ with $\alpha > 0$ or an active MILP variable $\mu_A(x) > 0$).
 
@@ -105,17 +111,25 @@ Let $\mathcal{T}$ be an $\mathcal{IF}$-$\mathcal{ALC}$ TBox. Partition $\mathcal
 *Proof.*
 Let $d \in \Delta^{\mathcal{I}}$ with $a = A^{\mathcal{I}}(d)$, $c = C^{\mathcal{I}}(d)$, and $b = D^{\mathcal{I}}(d)$ in $L^*$.
 - *Zadeh (Kleene-Dienes):* The implication is $I^*_{KD}(x, y) = N^*(x) \oplus y$, where $N^*(\mu_x, \nu_x) = (\nu_x, \mu_x)$ and $\oplus$ is componentwise $(\max, \min)$. By De Morgan's laws and associativity of $\oplus$ in $L^*$:
-  $$I^*_{KD}(a \otimes c, b) = N^*(a \otimes c) \oplus b = (N^*(a) \oplus N^*(c)) \oplus b = N^*(a) \oplus (N^*(c) \oplus b) = I^*_{KD}(a, \neg C^{\mathcal{I}}(d) \oplus b).$$
+  $$
+I^*_{KD}(a \otimes c, b) = N^*(a \otimes c) \oplus b = (N^*(a) \oplus N^*(c)) \oplus b = N^*(a) \oplus (N^*(c) \oplus b) = I^*_{KD}(a, \neg C^{\mathcal{I}}(d) \oplus b).
+$$
 - *Łukasiewicz:* By the residuation property of the Łukasiewicz IF-$t$-norm $\otimes_L$ and implication $\Rightarrow_L$ in $L^*$ (Chapter 1), for all $a, c, b \in L^*$:
-  $$I^*_L(a \otimes_L c, b) \ge_{L^*} (\mu, \nu) \iff a \otimes_L c \otimes_L (\mu, \nu) \le_{L^*} b \iff a \otimes_L (\mu, \nu) \le_{L^*} (c \Rightarrow_L b) \iff I^*_L(a, c \Rightarrow_L b) \ge_{L^*} (\mu, \nu).$$
+  $$
+I^*_L(a \otimes_L c, b) \ge_{L^*} (\mu, \nu) \iff a \otimes_L c \otimes_L (\mu, \nu) \le_{L^*} b \iff a \otimes_L (\mu, \nu) \le_{L^*} (c \Rightarrow_L b) \iff I^*_L(a, c \Rightarrow_L b) \ge_{L^*} (\mu, \nu).
+$$
 Thus both forms have identical models. $\square$
 
 ### Worked Example 7.2: Absorbing Clinical Guidelines in $\mathcal{K}_{\text{bio}}$
 
 Consider the following IF-GCI from our SNOMED-style biomedical ontology $\mathcal{K}_{\text{bio}}$:
-$$\langle \text{Pneumonia} \sqcap \text{Hypoxemia} \sqsubseteq \text{SevereRespiratoryInfection},\; (0.85, 0.05) \rangle.$$
+$$
+\langle \text{Pneumonia} \sqcap \text{Hypoxemia} \sqsubseteq \text{SevereRespiratoryInfection},\; (0.85, 0.05) \rangle.
+$$
 Without absorption, the reasoner must test $\neg(\text{Pneumonia} \sqcap \text{Hypoxemia}) \sqcup \text{SevereRespiratoryInfection}$ on every patient, including `fracture_patient_09`. Using **TBox absorption**, we rewrite this axiom into $\mathcal{T}_u$ as:
-$$\langle \text{Pneumonia} \sqsubseteq \neg \text{Hypoxemia} \sqcup \text{SevereRespiratoryInfection},\; (0.85, 0.05) \rangle.$$
+$$
+\langle \text{Pneumonia} \sqsubseteq \neg \text{Hypoxemia} \sqcup \text{SevereRespiratoryInfection},\; (0.85, 0.05) \rangle.
+$$
 With **lazy unfolding**, when checking `fracture_patient_09` (who has $\text{WristFracture}$ and no $\text{Pneumonia}$ assertion), the axiom is **never unfolded**, reducing the $2^{10{,}000}$ irrelevant branches to zero.
 
 ---
@@ -129,7 +143,9 @@ Even after TBox absorption, genuine disjunctions and numerical MILP splits remai
    - *Branch 1:* Add $\langle C(x) \succeq (\alpha, \beta) \rangle$.
    - *Branch 2:* Add $\langle D(x) \succeq (\alpha, \beta) \rangle$ **together with** the explicit negation/exclusion constraint $\langle C(x) \not\succeq (\alpha, \beta) \rangle$ (encoded in the MILP as $\mu_C(x) \le \alpha - \epsilon$ or $\nu_C(x) \ge \beta + \epsilon$ via a binary indicator variable).
 2. **Dependency-Directed Backtracking (Backjumping):** Every tableau assertion and MILP constraint $c$ is tagged with a **dependency set** $\text{dep}(c) \subseteq \mathbb{N}$ recording the indices of the branching choice points that introduced or derived $c$. Whenever the MILP solver detects infeasibility, it extracts an **Irreducible Inconsistent Subsystem (IIS)**—a minimal subset of constraints $\mathcal{C}_{\text{IIS}}$ whose removal of any single constraint restores feasibility. The **clash dependency set** is:
-   $$\mathcal{D}_{\text{clash}} = \bigcup_{c \in \mathcal{C}_{\text{IIS}}} \text{dep}(c).$$
+   $$
+\mathcal{D}_{\text{clash}} = \bigcup_{c \in \mathcal{C}_{\text{IIS}}} \text{dep}(c).
+$$
    If $\mathcal{D}_{\text{clash}} = \emptyset$, the KB is unsatisfiable. When both branches of the current choice point $c$ are exhausted, the reasoner combines their clash dependency sets into $\mathcal{D}_{\text{comb}} \setminus \{c\}$ and **backjumps** directly to $b^* = \max(\mathcal{D}_{\text{comb}} \setminus \{c\})$, discarding all intermediate choice points $b$ with $b > b^*$.
 
 ### Worked Example 7.3: Backjumping an IIS Clash in Clinical Triage
@@ -143,7 +159,9 @@ Suppose the IF-tableau reasoner makes four sequential branching choices for `pat
 Now the MILP solver checks the global disjointness axiom $\langle \text{ViralPneumonia} \sqcap \text{BacterialPneumonia} \sqsubseteq \bot, (0.70, 0.20) \rangle$ ($\text{dep} = \emptyset$). Under Łukasiewicz semantics, Choice 1 and Choice 4 require $\mu_{\text{VP}} \ge 0.80$ and $\mu_{\text{BP}} \ge 0.75$, giving $\mu_{\text{VP} \sqcap \text{BP}} \ge \max(0, 0.80 + 0.75 - 1) = 0.55$, which violates the disjointness upper bound $\nu_{\bot} = 0 \implies \mu_{\text{VP} \sqcap \text{BP}} \le 1 - 0.70 = 0.30$.
 
 The MILP solver returns the IIS consisting of `{Choice 1, Choice 4, Disjointness Axiom}`. Computing the clash dependency set yields:
-$$\mathcal{D}_{\text{clash}} = \{1\} \cup \{4\} \cup \emptyset = \{1, 4\}.$$
+$$
+\mathcal{D}_{\text{clash}} = \{1\} \cup \{4\} \cup \emptyset = \{1, 4\}.
+$$
 When Choice 4 is flipped and also fails, the remaining dependency set is $\{1\}$. Instead of chronologically backtracking through Choice 3 (`NormalCreatinine`) and Choice 2 (`ElevatedCholesterol`), the reasoner **backjumps directly to Choice 1**, pruning the entire subtree of unrelated lab-panel combinations.
 
 ---
@@ -155,9 +173,13 @@ Under **Zadeh** intuitionistic fuzzy semantics ($\otimes = (\min, \max)$, $\oplu
 **Definition 7.4 ($\alpha$-$\beta$ Cut Discretization for Zadeh $\mathcal{IF}$-$\mathcal{ALC}$).**
 Let $\mathcal{K} = (\mathcal{T}, \mathcal{A})$ be a Zadeh $\mathcal{IF}$-$\mathcal{ALC}$ knowledge base.
 1. **Degree Vocabulary ($\Lambda_{\mathcal{K}}$):** Let $\Lambda_{\mathcal{K}} \subset [0, 1]$ be the finite set of all membership and non-membership values appearing in $\mathcal{K}$, together with their $1 - x$ complements and endpoints $\{0, 1\}$:
-   $$\Lambda_{\mathcal{K}} = \{0, 1\} \cup \{d, 1 - d \mid d \text{ appears as } \mu \text{ or } \nu \text{ in } \mathcal{K}\}.$$
+   $$
+\Lambda_{\mathcal{K}} = \{0, 1\} \cup \{d, 1 - d \mid d \text{ appears as } \mu \text{ or } \nu \text{ in } \mathcal{K}\}.
+$$
 2. **$L^*$ $(\alpha, \beta)$-Cut:** For an IF-interpretation $\mathcal{I}$ and $(\alpha, \beta) \in L^*$, the **$L^*$ $(\alpha, \beta)$-cut** of a concept $C$ is the crisp set:
-   $$C^{\mathcal{I}}_{(\alpha, \beta)} = \{x \in \Delta^{\mathcal{I}} \mid \mu_{C^{\mathcal{I}}}(x) \ge \alpha \text{ and } \nu_{C^{\mathcal{I}}}(x) \le \beta\}.$$
+   $$
+C^{\mathcal{I}}_{(\alpha, \beta)} = \{x \in \Delta^{\mathcal{I}} \mid \mu_{C^{\mathcal{I}}}(x) \ge \alpha \text{ and } \nu_{C^{\mathcal{I}}}(x) \le \beta\}.
+$$
 3. **Discrete Crisp Reduction ($\mathcal{K}_{\Lambda}$):** Introduce fresh crisp concept names $A_{\ge \alpha}$ and $A_{\le \beta}$ (and role names $R_{\ge \alpha}, R_{\le \beta}$) for each $\alpha, \beta \in \Lambda_{\mathcal{K}}$, along with crisp ordering axioms $A_{\ge \alpha'} \sqsubseteq A_{\ge \alpha}$ for $\alpha' > \alpha$, $A_{\le \beta'} \sqsubseteq A_{\le \beta}$ for $\beta' < \beta$, and lattice-validity axioms $A_{\ge \alpha} \sqsubseteq A_{\le 1 - \alpha}$ (enforcing $\mu + \nu \le 1$, since $\mu \ge \alpha \implies \nu \le 1 - \alpha$). Every IF-axiom in $\mathcal{K}$ is translated into finitely many crisp $\mathcal{ALC}$ axioms over these cut concepts, reducing Zadeh $\mathcal{IF}$-$\mathcal{ALC}$ consistency to **crisp $\mathcal{ALC}$ consistency**.
 4. **$k$-Grid Approximation:** If $\mathcal{K}$ contains many distinct degrees (e.g., sensor readings with 4 decimal places), a **$k$-grid approximation** maps each degree $(\mu, \nu)$ to a grid point in $\Gamma_k = \{0, \frac{1}{k}, \frac{2}{k}, \dots, 1\}$ by rounding $\mu$ down to $\lfloor k\mu \rfloor / k$ and $\nu$ down to $\lfloor k\nu \rfloor / k$ (preserving $\mu + \nu \le 1$), bounding $|\Lambda_{\mathcal{K}}| \le k + 1$.
 
@@ -168,7 +190,9 @@ Suppose a Zadeh $\mathcal{IF}$-$\mathcal{ALC}$ ontology $\mathcal{K}_{\text{cut}
 - $\langle \text{COVID19} \sqsubseteq \text{ViralPneumonia},\; (0.80, 0.10) \rangle$.
 
 The degree vocabulary is $\Lambda_{\mathcal{K}} = \{0, 0.10, 0.20, 0.40, 0.60, 0.80, 0.90, 1\}$. Instead of invoking an MILP solver, the discrete crisp reduction $\mathcal{K}_{\Lambda}$ translates the ABox assertion into crisp assertions:
-$$\text{COVID19}_{\ge 0.60}(\text{patient\_p1}), \qquad \text{COVID19}_{\le 0.20}(\text{patient\_p1}),$$
+$$
+\text{COVID19}_{\ge 0.60}(\text{patient\_p1}), \qquad \text{COVID19}_{\le 0.20}(\text{patient\_p1}),
+$$
 and translates the Kleene-Dienes Zadeh IF-GCI $\langle \text{COVID19} \sqsubseteq \text{ViralPneumonia}, (0.80, 0.10) \rangle$ into crisp inclusions over the cut concepts (e.g., $\text{COVID19}_{\le 0.20} \sqsubseteq \text{ViralPneumonia}_{\ge 0.80}$, since $\max(\nu_{\text{COVID19}}, \mu_{\text{VP}}) \ge 0.80$ with $\nu_{\text{COVID19}} \le 0.20$ forces $\mu_{\text{VP}} \ge 0.80$). A standard crisp $\mathcal{ALC}$ reasoner then resolves the entire KB without numerical optimization.
 
 ---
@@ -183,7 +207,9 @@ The crisp Description Logic $\mathcal{EL}^{++}$ underpins the OWL 2 EL profile a
 
 **Definition 7.5 (The Tractable Fragment $\mathcal{IF}$-$\mathcal{EL}^{++}$).**
 1. **Syntax:** $\mathcal{IF}$-$\mathcal{EL}^{++}$ concepts are formed from $N_C$, $N_R$, and $N_I$ using the grammar:
-   $$C, D ::= \top \mid A \mid \{a\} \mid C \sqcap D \mid \exists R.C \mid p(f_1, \dots, f_k)$$
+   $$
+C, D ::= \top \mid A \mid \{a\} \mid C \sqcap D \mid \exists R.C \mid p(f_1, \dots, f_k)
+$$
    where $\{a\}$ is a nominal and $p(f_1, \dots, f_k)$ is a concrete domain predicate. **Crucially, $\mathcal{IF}$-$\mathcal{EL}^{++}$ forbids negation ($\neg$), disjunction ($\sqcup$), and universal restriction ($\forall R.C$).**
    An $\mathcal{IF}$-$\mathcal{EL}^{++}$ knowledge base $\mathcal{K} = (\mathcal{T}, \mathcal{A})$ contains:
    - IF-GCIs $\langle C \sqsubseteq D, (\mu, \nu) \rangle$,
@@ -224,7 +250,9 @@ Starting with $S(\text{BacterialPneumonia}) = \{(\text{BacterialPneumonia}, (1,0
 - **CR1** derives $(\text{Pneumonia}, (1.00, 0.00)) \in S(\text{BacterialPneumonia})$.
 - **CR3** derives $(\text{BacterialPneumonia}, \text{LungStructure}, (0.95, 0.00)) \in \text{findingSite}_{\text{rel}}$.
 - **CR4** (using $(\text{LungStructure}, (1,0)) \in S(\text{LungStructure})$) derives:
-  $$(\text{RespiratoryDisorder},\; (0.95, 0.00) \otimes (1.00, 0.00) \otimes (0.90, 0.05)) = (\text{RespiratoryDisorder}, (0.90, 0.05)) \in S(\text{BacterialPneumonia}).$$
+  $$
+(\text{RespiratoryDisorder},\; (0.95, 0.00) \otimes (1.00, 0.00) \otimes (0.90, 0.05)) = (\text{RespiratoryDisorder}, (0.90, 0.05)) \in S(\text{BacterialPneumonia}).
+$$
 Unlike $\mathcal{IF}$-$\mathcal{ALC}$—which branches exponentially and invokes MILP—$\mathcal{IF}$-$\mathcal{EL}^{++}$ classifies all $100{,}000+$ clinical concepts in a single deterministic polynomial-time pass without any branching or MILP calls.
 
 ---
@@ -235,7 +263,9 @@ While $\mathcal{IF}$-$\mathcal{EL}^{++}$ excels at classifying large TBoxes, man
 
 **Definition 7.6 (The Tractable Fragment $\mathcal{IF}$-$\text{DL-Lite}$).**
 1. **Syntax:** Let $A \in N_C$ and $R \in N_R$. $\mathcal{IF}$-$\text{DL-Lite}$ distinguishes **basic concepts** $B$, **general concepts** $C$, and **basic roles** $Q$:
-   $$B ::= A \mid \exists R \mid \exists R^-, \qquad C ::= B \mid \neg B, \qquad Q ::= R \mid R^-.$$
+   $$
+B ::= A \mid \exists R \mid \exists R^-, \qquad C ::= B \mid \neg B, \qquad Q ::= R \mid R^-.
+$$
    An $\mathcal{IF}$-$\text{DL-Lite}$ TBox $\mathcal{T}$ consists of:
    - **Positive inclusions:** $\langle B_1 \sqsubseteq B_2, (\mu, \nu) \rangle$ and $\langle Q_1 \sqsubseteq Q_2, (\mu, \nu) \rangle$,
    - **Negative (disjointness) inclusions:** $\langle B_1 \sqsubseteq \neg B_2, (\mu, \nu) \rangle$ and $\langle Q_1 \sqsubseteq \neg Q_2, (\mu, \nu) \rangle$.
@@ -276,7 +306,9 @@ The $\mathcal{IF}$-$\text{DL-Lite}$ TBox $\mathcal{T}_{\text{hosp}}$ contains:
 A clinician issues the IF-query: *"Find all patients with `RespiratoryInfection` at threshold $\succeq (0.70, 0.15)$."*
 
 Under Zadeh semantics ($\min/\max$), `PerfectRef-IF` rewrites the query `RespiratoryInfection(x)` backwards through $\mathcal{T}_{\text{hosp}}$ into the UCQ:
-$$q_{\mathcal{T}}(x) \leftarrow \text{RespiratoryInfection}(x) \;\cup\; \text{ViralPneumonia}(x) \;\cup\; \text{BacterialPneumonia}(x) \;\cup\; \text{COVID19}(x).$$
+$$
+q_{\mathcal{T}}(x) \leftarrow \text{RespiratoryInfection}(x) \;\cup\; \text{ViralPneumonia}(x) \;\cup\; \text{BacterialPneumonia}(x) \;\cup\; \text{COVID19}(x).
+$$
 Notice that for `COVID19`, the propagated threshold requires $\min(0.95, \mu_{\text{COVID19}}) \ge 0.70$ and $\max(0.00, \nu_{\text{COVID19}}) \le 0.15$, which simplifies to $\mu \ge 0.70 \text{ AND } \nu \le 0.15$. The rewriter emits the following standard SQL query:
 
 ```sql
